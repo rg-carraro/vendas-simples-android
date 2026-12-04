@@ -19,6 +19,8 @@ Resumo cronológico rastreável. Os documentos de fase e commits são a fonte de
 
 Após `git fetch origin`, a ref `origin/master` confirmou o commit `abd45d7cbbd17a2fccc257acbc858c839495b912`. A branch isolada `feature/v2.0-integracao` foi criada nesse ponto. As fases 16 e 17B já eram ancestrais da master e não foram reaplicadas. A auditoria documental e matriz de regressão estão em [AUDITORIA_PREPARACAO_V2_2026-12-04.md](AUDITORIA_PREPARACAO_V2_2026-12-04.md). O proprietário informou aprovação/publicação da V14 em produção; Console não consultada. Nenhum código, versão, build, commit, push ou publicação foi alterado nesta preparação.
 
+Na Fase 01, commit de referência `9316fde`, Gradle passou os 46 testes unitários em Debug e Release, compilou AndroidTest, passou lint (0 erros; 65/67 avisos) e `assembleDebug`. A inspeção de cobertura e cenários não executados foi registrada em [FASE01_BASELINE_QUALIDADE_V2.md](FASE01_BASELINE_QUALIDADE_V2.md). Nenhum arquivo-fonte/configuração Android foi alterado; não houve AAB, runtime em dispositivo, commit ou push.
+
 ## Declarações do proprietário — 06/11/2026
 
 O proprietário informou V14 em testes fechados, estabilidade sem pendências técnicas conhecidas, migração histórica concluída e homologada, uso comercial com dados reais, formulário de avaliação, feedback inicial positivo e correção anterior do botão Voltar. Não foram inspecionadas métricas ou telas da Play Console nesta sessão. O relato não significa aprovação de produção.

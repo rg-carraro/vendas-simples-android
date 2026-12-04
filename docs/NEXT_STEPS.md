@@ -11,5 +11,6 @@
 | 7 | Confirmar diretamente o estado atual da rodada de testes fechados. | Acesso à Play Console. | Evidência datada registrada, separada do relato anterior. |
 | 8 | Aguardar as melhorias que o proprietário ainda vai solicitar; depois detalhar escopo, impacto em banco/Billing/UI e critérios da V2.0. | Próxima solicitação do proprietário. | Auditoria e matriz V1.0.14 → V2.0.0 revisadas; implementação autorizada somente no escopo pedido. |
 | 9 | Confirmar diretamente na Play Console o versionCode disponível, track/estado da V14 e continuidade do certificado antes de preparar artefato atualizável. | Acesso/evidência do responsável e arquivo local de assinatura. | Código livre e certificado compatível documentados sem expor credenciais. |
+| 10 | Aguardar as funcionalidades definidas pelo proprietário para a V2.0; usar a baseline de qualidade e a auditoria como referência para selecionar regressão proporcional ao escopo. | Próxima solicitação do proprietário. | Requisitos, riscos de dados/Billing e testes de aceite registrados antes das alterações. |
 
 A migração histórica é declarada concluída e homologada pelo proprietário; não reabrir essa atividade sem solicitação ou evidência nova de defeito.

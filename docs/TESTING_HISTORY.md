@@ -17,6 +17,7 @@ Diferencie `PASSOU`, `FALHOU`, `NÃO EXECUTADO` e `RELATADO PELO PROPRIETÁRIO`.
 | 06/11/2026 | Auditoria pré-publicação dos Termos | Conferidos base V14 `a32311b`, diff acumulado, workflow Pages, conteúdo pessoal restrito à identificação dos Termos, HTML, CSS, links/âncoras e escopo. | `git diff --check` limpo; nenhum arquivo Android/Gradle/Billing modificado; sem arquivos temporários identificados. Revisão jurídica do endereço, preview visual e publicação não executados.
 
 | 04/12/2026 | Auditoria de preparação V2.0 (`abd45d7`) | Inspeção estática de UI/tema, SQLite/backup/fotos, Billing, pagamentos/navegação, testes existentes e configuração R8/DEX; preparação da worktree isolada. | Testes unitários, AndroidTest runtime, lint, build/AAB, Play Billing e dispositivo: **NÃO EXECUTADOS**. Resultados históricos Fases 16/17 estão referenciados em [AUDITORIA_PREPARACAO_V2_2026-12-04.md](AUDITORIA_PREPARACAO_V2_2026-12-04.md) e não homologam V2.0. |
+| 04/12/2026 | Fase 01 — baseline de qualidade na branch `feature/v2.0-integracao`, commit `9316fde` | `testDebugUnitTest` 46/46; `testReleaseUnitTest` 46/46; `compileDebugAndroidTestKotlin` passou; `lintDebug` 0 erros/65 avisos; `lintRelease` 0 erros/67 avisos; `assembleDebug` passou. | AndroidTest runtime, dispositivo/emulador, Play Billing, AAB e Play Console **NÃO EXECUTADOS**. Relatório detalhado e matriz de cobertura em [FASE01_BASELINE_QUALIDADE_V2.md](FASE01_BASELINE_QUALIDADE_V2.md). |
 
 ## Declarações do proprietário — não verificadas nesta sessão
 

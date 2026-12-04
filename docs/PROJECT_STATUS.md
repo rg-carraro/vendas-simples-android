@@ -31,6 +31,8 @@ Worktree isolada baseada em `a32311b`, criada apenas para preparar integração 
 
 Em 04/12/2026 foi criada a worktree `.worktrees/v2.0-integracao`, branch `feature/v2.0-integracao`, a partir de `origin/master` `abd45d7cbbd17a2fccc257acbc858c839495b912`. `feature/fase16-light-dark-mode` e `feature/fase17b-interface-clean` já pertenciam à ancestralidade da master. A branch está em preparação documental; versão ainda 14 / 1.0.14. A auditoria está em [AUDITORIA_PREPARACAO_V2_2026-12-04.md](AUDITORIA_PREPARACAO_V2_2026-12-04.md). Nenhuma funcionalidade V2 foi implementada.
 
+Em 04/12/2026 foi executada a baseline da Fase 01 no commit `9316fde`: 46/46 unit tests Debug e Release, compilação de AndroidTest, lint sem erros (65 avisos Debug/67 Release) e `assembleDebug` passaram. AndroidTest em runtime, aparelho/emulador e Billing real não foram executados. Detalhes e lacunas estão em [FASE01_BASELINE_QUALIDADE_V2.md](FASE01_BASELINE_QUALIDADE_V2.md). Código e metadados de versão permaneceram intactos.
+
 ## Pendências
 
 - Autorização explícita para commit, push e publicação; nenhuma foi dada nesta etapa.
