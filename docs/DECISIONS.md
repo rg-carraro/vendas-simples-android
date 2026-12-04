@@ -16,4 +16,6 @@ Registro resumido para continuidade. Regras detalhadas permanecem em [`DECISOES.
 
 | 06/11/2026 | Fechamento dos dados do fornecedor | O proprietário confirmou os dados oficiais e autorizou a inclusão do endereço e do CPF nos Termos. Foram inseridos somente na página pública pretendida; não replicar os valores em documentação. A revisão jurídica do endereço segue pendente; sem commit, push ou publicação. | Solicitação do proprietário de 06/11/2026 e auditoria local |
 
+| 04/12/2026 | Proprietário informa que V14 (`1.0.14`) está aprovada e publicada em produção na Google Play. | Declaração do proprietário; Play Console não consultada. Registrar como relato e não como verificação independente. | Pedido de preparação segura V2.0, 04/12/2026; [auditoria V2](AUDITORIA_PREPARACAO_V2_2026-12-04.md) |
+
 Registre novas decisões com data conhecida, fonte, escopo, consequência e link ao documento detalhado. Preserve o histórico anterior ao substituir uma decisão.

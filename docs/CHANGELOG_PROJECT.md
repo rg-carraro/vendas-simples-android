@@ -15,6 +15,10 @@ Resumo cronológico rastreável. Os documentos de fase e commits são a fonte de
 
 | 06/11/2026 | Fechamento da identificação do fornecedor | Após confirmação expressa, os dados identificadores fornecidos pelo proprietário foram inseridos somente na seção do fornecedor dos Termos; CPF e endereço não foram copiados para o histórico. Validações locais finais foram executadas. A avaliação jurídica da apresentação do endereço e a autorização de publicação continuam pendentes. | Solicitação do proprietário de 06/11/2026 e auditoria local |
 
+## Preparação V2.0 — 04/12/2026
+
+Após `git fetch origin`, a ref `origin/master` confirmou o commit `abd45d7cbbd17a2fccc257acbc858c839495b912`. A branch isolada `feature/v2.0-integracao` foi criada nesse ponto. As fases 16 e 17B já eram ancestrais da master e não foram reaplicadas. A auditoria documental e matriz de regressão estão em [AUDITORIA_PREPARACAO_V2_2026-12-04.md](AUDITORIA_PREPARACAO_V2_2026-12-04.md). O proprietário informou aprovação/publicação da V14 em produção; Console não consultada. Nenhum código, versão, build, commit, push ou publicação foi alterado nesta preparação.
+
 ## Declarações do proprietário — 06/11/2026
 
 O proprietário informou V14 em testes fechados, estabilidade sem pendências técnicas conhecidas, migração histórica concluída e homologada, uso comercial com dados reais, formulário de avaliação, feedback inicial positivo e correção anterior do botão Voltar. Não foram inspecionadas métricas ou telas da Play Console nesta sessão. O relato não significa aprovação de produção.

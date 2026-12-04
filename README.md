@@ -2,11 +2,11 @@
 
 Produto Android independente para controle local de vendas, parcelas e recebimentos.
 
-**Estado da base (26/10/2026):** `master` contém a V14 (`versionCode 14`, `versionName 1.0.14`), o Light/Dark Mode da Fase 16 e a Interface Clean da Fase 17B (commit `21e5f824914339944efd6110ad91a0082178aad7`). A Fase 16 entrou pela PR #7; a Fase 17B foi integrada por fast-forward direto após o conector de PR recusar acesso. O proprietário informa que a V14 permanece em teste fechado; a Play Console não foi consultada. O proprietário relata aprovação visual da Fase 17B em claro e escuro no S22. Não houve preparação nem publicação da V15, que depende de autorização específica. Consulte [histórico de versões](docs/HISTORICO_VERSOES.md), [Fase 16](docs/FASE16_LIGHT_DARK_MODE.md), [Fase 17D — master consolidada](docs/FASE17D_MASTER_CONSOLIDADA.md) e [pendências](docs/PENDENCIAS_ATUAIS.md).
+**Estado da base (04/12/2026):** `origin/master` está em `abd45d7` e declara V14 (`versionCode 14`, `versionName 1.0.14`), com Light/Dark Mode da Fase 16 e Interface Clean da Fase 17B já integrados. O proprietário informa que a V14 foi aprovada e está publicada em produção na Google Play; a Console não foi consultada nesta atualização. A branch isolada `feature/v2.0-integracao` foi criada para auditoria e preparação documental da V2.0; aguarda as melhorias que o proprietário solicitará. Consulte [auditoria e matriz V2](docs/AUDITORIA_PREPARACAO_V2_2026-12-04.md), [histórico de versões](docs/HISTORICO_VERSOES.md), [Fase 16](docs/FASE16_LIGHT_DARK_MODE.md) e [Fase 17D — master consolidada](docs/FASE17D_MASTER_CONSOLIDADA.md).
 
 **V13 — marco integrado:** a tela Sobre e o contato iniciado pelo usuário foram integrados à master pela PR #4. Build debug, 46 testes unitários, compilação instrumentada e lint (0 erros/67 avisos) estão registrados no [relatório da Fase 13](docs/FASE13_SOBRE_APLICATIVO.md). O AAB local release foi gerado e validado no ciclo seguinte, com hash registrado no [histórico de versões](docs/HISTORICO_VERSOES.md). Testes instrumentados em runtime, atualização direta pela Play, API 24 e Billing real seguem pendentes. O proprietário informou estado Alpha “Em análise”; consulte [Pendências atuais](docs/PENDENCIAS_ATUAIS.md) para a classificação da evidência.
 
-**V14 — versão-base preservada:** `versionCode 14` / `versionName 1.0.14`; o proprietário informa distribuição em teste fechado. A master mantém esses metadados após a integração Fase 16. A implementação de temas não prepara uma nova versão; veja o [relatório funcional V14](docs/FASE14_FUNCIONAL_PDF_PRIVACIDADE.md) e o [relatório Fase 16](docs/FASE16_LIGHT_DARK_MODE.md).
+**V14 — versão-base preservada:** `versionCode 14` / `versionName 1.0.14`; o proprietário informou em 04/12/2026 aprovação e publicação em produção. A Play Console não foi consultada, portanto isso permanece declaração do proprietário, não confirmação independente. Veja o [relatório funcional V14](docs/FASE14_FUNCIONAL_PDF_PRIVACIDADE.md) e o [relatório Fase 16](docs/FASE16_LIGHT_DARK_MODE.md).
 
 A referência é a branch `comercial` de `alejoiasvendasapp`, fixada no commit `ce112c40c4f79368042555e451338b5f318077bd`. O repositório original é somente leitura e não será alterado.
 
@@ -50,9 +50,9 @@ As skills ficam em `.agents/skills/`, com instruções locais versionadas:
 
 ## Próxima etapa
 
-Consultar [Pendências atuais](docs/PENDENCIAS_ATUAIS.md). A Fase 16 está integrada e homologada; qualquer preparação da V15 requer autorização específica do proprietário. Status da V14 na Play Console não foi verificado nesta atualização.
+Concluída a auditoria estática da base V2.0. Aguardar as melhorias adicionais do proprietário antes de implementar funcionalidades. A [matriz de regressão V1.0.14 → V2.0.0](docs/AUDITORIA_PREPARACAO_V2_2026-12-04.md) registra cobertura e pendências. O status informado da V14 em produção não foi verificado diretamente na Play Console.
 
-As mudanças funcionais da V14 e a implementação visual da Fase 16 estão integradas na `master`. A futura V15 permanece pendente de autorização e de planejamento de release; consulte [decisões](docs/DECISOES.md), [roadmap](docs/ROADMAP_PRODUTO.md) e [pendências](docs/PENDENCIAS_ATUAIS.md).
+As mudanças de interface das Fases 16 e 17B já pertencem à master. A versão futura planejada é V2.0.0, mas o escopo funcional aguarda novas solicitações do proprietário; nenhum código de produto ou metadado de versão foi alterado nesta preparação. Consulte [decisões](docs/DECISOES.md), [roadmap](docs/ROADMAP_PRODUTO.md) e [auditoria V2](docs/AUDITORIA_PREPARACAO_V2_2026-12-04.md).
 
 ## Marco V10 beta da Store
 

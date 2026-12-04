@@ -16,6 +16,8 @@ Diferencie `PASSOU`, `FALHOU`, `NÃO EXECUTADO` e `RELATADO PELO PROPRIETÁRIO`.
 
 | 06/11/2026 | Auditoria pré-publicação dos Termos | Conferidos base V14 `a32311b`, diff acumulado, workflow Pages, conteúdo pessoal restrito à identificação dos Termos, HTML, CSS, links/âncoras e escopo. | `git diff --check` limpo; nenhum arquivo Android/Gradle/Billing modificado; sem arquivos temporários identificados. Revisão jurídica do endereço, preview visual e publicação não executados.
 
+| 04/12/2026 | Auditoria de preparação V2.0 (`abd45d7`) | Inspeção estática de UI/tema, SQLite/backup/fotos, Billing, pagamentos/navegação, testes existentes e configuração R8/DEX; preparação da worktree isolada. | Testes unitários, AndroidTest runtime, lint, build/AAB, Play Billing e dispositivo: **NÃO EXECUTADOS**. Resultados históricos Fases 16/17 estão referenciados em [AUDITORIA_PREPARACAO_V2_2026-12-04.md](AUDITORIA_PREPARACAO_V2_2026-12-04.md) e não homologam V2.0. |
+
 ## Declarações do proprietário — não verificadas nesta sessão
 
 O pedido de 06/11/2026 informa V14 estável e em nova rodada de testes fechados, sem pendências técnicas conhecidas; migração concluída e homologada; botão Voltar corrigido e validado; formulário e feedback inicial positivo. Não foram fornecidos logs, capturas nem métricas da Console. Respostas do desenvolvedor devem ser separadas de avaliações independentes; formulário não substitui métricas de participação. Não foi declarada aprovação para produção.

@@ -1,7 +1,7 @@
 # Estado do projeto
 
-**Atualizado em:** 06/11/2026
-**Base desta documentação:** master local `a32311b`
+**Atualizado em:** 04/12/2026
+**Base desta documentação:** `origin/master` `abd45d7` e auditoria local em `feature/v2.0-integracao`
 **Aplicativo:** Vendas Simples — Controle de Vendas
 **Application ID:** `com.vendassimples.app`
 
@@ -10,6 +10,7 @@
 - **CONFIRMADO no código desta base:** `versionCode 14`, `versionName 1.0.14` em `app/build.gradle`.
 - **CONFIRMADO no histórico Git local:** V14 foi integrada à master pelo merge `dfb87e6`; commits posteriores das fases 16–17 estão incluídos até `a32311b`.
 - **RELATADO PELO PROPRIETÁRIO em 06/11/2026:** V14 está em testes fechados da Google Play, está estável e sem pendências técnicas conhecidas. Esta sessão não consultou a Play Console. Não concluir que produção está aprovada.
+- **RELATADO PELO PROPRIETÁRIO em 04/12/2026:** V14 (`1.0.14`) está publicada e aprovada para produção na Google Play. A Console não foi consultada nesta tarefa; o estado continua sem verificação independente.
 - A ausência de tag V14 não invalida os metadados/merge confirmados; tag, artefato, envio, estado de revisão e disponibilidade são evidências diferentes.
 
 ## Produto, funcionalidades e decisões
@@ -26,6 +27,10 @@ A página `site/terms/index.html` identifica Rodrigo Geraldi Carraro como desenv
 
 Worktree isolada baseada em `a32311b`, criada apenas para preparar integração local dos Termos e documentos. Sem commit, push ou publicação. Arquivos Android, Gradle, Billing e versão não foram editados.
 
+## Linha de desenvolvimento V2.0
+
+Em 04/12/2026 foi criada a worktree `.worktrees/v2.0-integracao`, branch `feature/v2.0-integracao`, a partir de `origin/master` `abd45d7cbbd17a2fccc257acbc858c839495b912`. `feature/fase16-light-dark-mode` e `feature/fase17b-interface-clean` já pertenciam à ancestralidade da master. A branch está em preparação documental; versão ainda 14 / 1.0.14. A auditoria está em [AUDITORIA_PREPARACAO_V2_2026-12-04.md](AUDITORIA_PREPARACAO_V2_2026-12-04.md). Nenhuma funcionalidade V2 foi implementada.
+
 ## Pendências
 
 - Autorização explícita para commit, push e publicação; nenhuma foi dada nesta etapa.
@@ -33,7 +38,7 @@ Worktree isolada baseada em `a32311b`, criada apenas para preparar integração 
 - Conferir diretamente na Play Console nome legal, perfil de pagamentos, e-mail de suporte e endereço exibido para a conta pessoal monetizada. A Console não foi acessada nesta tarefa.
 - Validar por navegador os temas claro/escuro e layout desktop/mobile, quando ambiente estiver disponível.
 - Após autorização separada, integrar, revisar diff, publicar via Pages e verificar a rota HTTPS. Até então, não afirmar que `/terms/` está publicada.
-- Estado atual dos testes fechados e produção da Play Console permanece sem verificação independente nesta sessão.
+- Estado atual da produção V14 e demais dados da Play Console permanece sem verificação independente nesta sessão; o proprietário informou aprovação/publicação para produção em 04/12/2026.
 
 Consulte [decisões](DECISIONS.md), [histórico](CHANGELOG_PROJECT.md), [testes](TESTING_HISTORY.md) e [próximas ações](NEXT_STEPS.md).
 
