@@ -1,14 +1,14 @@
 # Estado do projeto
 
-**Atualizado em:** 12/12/2026. **Base V2:** `feature/v2.0-integracao`, HEAD `8def2030eb51bd7e9f6210440058a04c9e3befcc`; documentação e código das fases permanecem locais até revisão/commit. `master` remota observada em `abd45d7cbbd17a2fccc257acbc858c839495b912`; branch remota V2 não existia na última consulta. Consulte checkpoint, inventário e relatório da Fase 07C.
+**Atualizado em:** 14/12/2026. **Base V2:** `feature/v2.0-integracao`, checkpoint `d3bb2243d808fce136ae1a1a3f9fc95cad05b111`, publicado em `origin/feature/v2.0-integracao`. Tag anotada `v2.0-checkpoint-pre-produtos` aponta para o mesmo commit (objeto tag `2853ea70dcdc807b91349c69d9ab29ceebe8fce0`). Consulte checkpoint, inventário e relatório da Fase 07C.
 
 ## V2.0 — Fase 07B reconciliada (12/12/2026)
 
 O proprietário informa homologação manual de **19/19 cenários aprovados no Galaxy S22**, sem falhas relatadas. A primeira mensagem informou 17 aprovados e dois não executados; mensagem posterior informou que os dois restantes foram executados e aprovados. Sem logs/capturas individuais; classificação: **HOMOLOGAÇÃO MANUAL RELATADA PELO PROPRIETÁRIO — GALAXY S22**. A tabela de correspondência esclarece diferenças entre esses 19 cenários e o roteiro inicial de 18 itens: alguns itens do roteiro não foram cobertos e não são declarados aprovados. AndroidTest runtime e verificações destrutivas continuam pendentes. Detalhes em [relatório Fase 07A/07B](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md) e [checklist reconciliado](NEXT_STEPS.md#fase-07b--checklist-pratico-galaxy-s22).
 
-## V2.0 — Fase 07C (12/12/2026)
+## V2.0 — Fase 07C (14/12/2026)
 
-Arquitetura de produtos, vendas com múltiplos itens, snapshot histórico e migração proposta em [FASE07C_ARQUITETURA_PRODUTOS_V2.md](FASE07C_ARQUITETURA_PRODUTOS_V2.md). Documento de análise; não altera código funcional, schema 3, Billing ou versão. Checkpoint e artefatos: [CHECKPOINT_V2_PRE_PRODUTOS.md](CHECKPOINT_V2_PRE_PRODUTOS.md), [ARTIFACT_REGISTRY_V2.md](ARTIFACT_REGISTRY_V2.md). Decisões de modelo e implementação permanecem pendentes.
+Arquitetura de produtos, vendas com múltiplos itens, snapshot histórico e migração proposta em [FASE07C_ARQUITETURA_PRODUTOS_V2.md](FASE07C_ARQUITETURA_PRODUTOS_V2.md). Documento de análise; não altera código funcional, schema 3, Billing ou versão. Checkpoint e artefatos: [CHECKPOINT_V2_PRE_PRODUTOS.md](CHECKPOINT_V2_PRE_PRODUTOS.md), [ARTIFACT_REGISTRY_V2.md](ARTIFACT_REGISTRY_V2.md). O checkpoint `d3bb2243d808fce136ae1a1a3f9fc95cad05b111` e a tag anotada `v2.0-checkpoint-pre-produtos` foram publicados e confirmados no GitHub. Decisões de modelo e implementação permanecem pendentes.
 
 **Atualizado em:** 12/12/2026
 **Base desta documentação:** `origin/master` `abd45d7`; implementação local Fase 04 na worktree `feature/v2.0-integracao`, HEAD `8def203` mais alterações preexistentes não commitadas. A validação e o APK desta etapa são locais; nenhum commit/integração foi feito.

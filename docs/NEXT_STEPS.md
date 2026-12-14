@@ -46,7 +46,7 @@ Compra/restauração real de `FULL_ACCESS`, preço do `ProductDetails`, estados 
 
 ## Checkpoint e política Git V2
 
-Checkpoint previsto em [CHECKPOINT_V2_PRE_PRODUTOS.md](CHECKPOINT_V2_PRE_PRODUTOS.md); SHAs só serão preenchidos depois de commits reais. Manter commits separados para checkpoint de código validado e arquitetura 07C. Publicar somente a branch V2 autorizada; não alterar `master`, não usar force push. Criar tag anotada somente para checkpoint efetivamente validado após confirmar o push. APK/AAB permanecem fora do Git; manter [inventário](ARTIFACT_REGISTRY_V2.md) com hashes e proveniência.
+Checkpoint concluído em 14/12/2026: commit `d3bb2243d808fce136ae1a1a3f9fc95cad05b111` publicado em `origin/feature/v2.0-integracao`; tag anotada `v2.0-checkpoint-pre-produtos` (objeto `2853ea70dcdc807b91349c69d9ab29ceebe8fce0`) aponta para esse commit e foi confirmada no GitHub. A Fase 07C permanece em commit documental separado, sem tag funcional. APK/AAB permanecem fora do Git; consultar [inventário](ARTIFACT_REGISTRY_V2.md) para hashes e proveniência.
 
 ## V2.0 — Fase 07A
 

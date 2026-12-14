@@ -1,15 +1,15 @@
 # Checkpoint V2 antes de Produtos
 
-**Escopo:** consolidar o estado local documentado das Fases 01 a 07B antes da arquitetura 07C. **Não é release, não é autorização de publicação na Play e não inicia a Fase 07D.**
+**Escopo:** consolidar o estado documentado das Fases 01 a 07B antes da arquitetura 07C. **Não é release, não é autorização de publicação na Play e não inicia a Fase 07D.**
 
 ## Estado e procedência
 
 - Worktree: `.worktrees/v2.0-integracao`; branch `feature/v2.0-integracao`.
 - HEAD-base antes do checkpoint: `8def2030eb51bd7e9f6210440058a04c9e3befcc`.
-- `origin/master` consultada por `git ls-remote` em 12/12/2026: `abd45d7cbbd17a2fccc257acbc858c839495b912`. A branch remota V2 ainda não existia na consulta; tags remotas existentes eram `v1.0.0-base` e `v10-beta-store`.
-- Código e relatórios das fases estavam como alterações locais não commitadas; artefatos e scripts registram a origem local. Nenhum APK é atribuído ao futuro commit.
-- SHA do commit do checkpoint: **preencher após commit**.
-- Tag anotada planejada `v2.0-checkpoint-pre-produtos`; SHA do objeto e push: **preencher somente após criação/verificação remota**.
+- `origin/master` foi consultada por `git ls-remote` em 12/12/2026: `abd45d7cbbd17a2fccc257acbc858c839495b912`. Na consulta de 14/12/2026 pelo GitHub, a branch V2 e a tag planejada ainda não existiam.
+- Checkpoint criado localmente e publicado em 14/12/2026. SHA completo: `d3bb2243d808fce136ae1a1a3f9fc95cad05b111`.
+- Branch `origin/feature/v2.0-integracao` confirmada no GitHub apontando para o checkpoint; push normal concluído, sem force.
+- Tag anotada `v2.0-checkpoint-pre-produtos`, objeto SHA `2853ea70dcdc807b91349c69d9ab29ceebe8fce0`, destino `d3bb2243d808fce136ae1a1a3f9fc95cad05b111`; push da tag confirmado pelo GitHub.
 
 ## Funcionalidades consolidadas
 
