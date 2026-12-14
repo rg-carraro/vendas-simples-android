@@ -46,7 +46,7 @@ Compra/restauração real de `FULL_ACCESS`, preço do `ProductDetails`, estados 
 
 ## Checkpoint e política Git V2
 
-Checkpoint concluído em 14/12/2026: commit `d3bb2243d808fce136ae1a1a3f9fc95cad05b111` publicado em `origin/feature/v2.0-integracao`; tag anotada `v2.0-checkpoint-pre-produtos` (objeto `2853ea70dcdc807b91349c69d9ab29ceebe8fce0`) aponta para esse commit e foi confirmada no GitHub. A Fase 07C permanece em commit documental separado, sem tag funcional. APK/AAB permanecem fora do Git; consultar [inventário](ARTIFACT_REGISTRY_V2.md) para hashes e proveniência.
+Checkpoint concluído em 14/12/2026: commit `d3bb2243d808fce136ae1a1a3f9fc95cad05b111` publicado em `origin/feature/v2.0-integracao`; tag anotada `v2.0-checkpoint-pre-produtos` (objeto `2853ea70dcdc807b91349c69d9ab29ceebe8fce0`) aponta para esse commit e foi confirmada no GitHub. A arquitetura 07C está no commit documental separado `641602f469599ede79fafe27a01f6c4f3e04fa23`, sem tag funcional. APK/AAB permanecem fora do Git; consultar [inventário](ARTIFACT_REGISTRY_V2.md) para hashes e proveniência.
 
 ## V2.0 — Fase 07A
 

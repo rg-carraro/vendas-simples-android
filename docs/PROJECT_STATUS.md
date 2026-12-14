@@ -8,7 +8,7 @@ O proprietário informa homologação manual de **19/19 cenários aprovados no G
 
 ## V2.0 — Fase 07C (14/12/2026)
 
-Arquitetura de produtos, vendas com múltiplos itens, snapshot histórico e migração proposta em [FASE07C_ARQUITETURA_PRODUTOS_V2.md](FASE07C_ARQUITETURA_PRODUTOS_V2.md). Documento de análise; não altera código funcional, schema 3, Billing ou versão. Checkpoint e artefatos: [CHECKPOINT_V2_PRE_PRODUTOS.md](CHECKPOINT_V2_PRE_PRODUTOS.md), [ARTIFACT_REGISTRY_V2.md](ARTIFACT_REGISTRY_V2.md). O checkpoint `d3bb2243d808fce136ae1a1a3f9fc95cad05b111` e a tag anotada `v2.0-checkpoint-pre-produtos` foram publicados e confirmados no GitHub. Decisões de modelo e implementação permanecem pendentes.
+Arquitetura de produtos, vendas com múltiplos itens, snapshot histórico e migração proposta em [FASE07C_ARQUITETURA_PRODUTOS_V2.md](FASE07C_ARQUITETURA_PRODUTOS_V2.md). Documento de análise; não altera código funcional, schema 3, Billing ou versão. Commit documental `641602f469599ede79fafe27a01f6c4f3e04fa23`. Checkpoint e artefatos: [CHECKPOINT_V2_PRE_PRODUTOS.md](CHECKPOINT_V2_PRE_PRODUTOS.md), [ARTIFACT_REGISTRY_V2.md](ARTIFACT_REGISTRY_V2.md). O checkpoint `d3bb2243d808fce136ae1a1a3f9fc95cad05b111` e a tag anotada `v2.0-checkpoint-pre-produtos` foram publicados e confirmados no GitHub. Decisões de modelo e implementação permanecem pendentes.
 
 **Atualizado em:** 12/12/2026
 **Base desta documentação:** `origin/master` `abd45d7`; implementação local Fase 04 na worktree `feature/v2.0-integracao`, HEAD `8def203` mais alterações preexistentes não commitadas. A validação e o APK desta etapa são locais; nenhum commit/integração foi feito.
