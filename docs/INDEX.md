@@ -22,6 +22,11 @@ Este índice reúne a documentação de produto, arquitetura, validação e hist
 
 ## Documentos de produto e implementação
 
+- [Checkpoint V2 pre-produtos](CHECKPOINT_V2_PRE_PRODUTOS.md) — escopo, evidências e rollback do marco local.
+- [Registro de artefatos V2](ARTIFACT_REGISTRY_V2.md) — hashes/proveniência de APKs mantidos fora do Git.
+- [Arquitetura Fase 07C](FASE07C_ARQUITETURA_PRODUTOS_V2.md) — proposta documentada de catálogo e itens por venda.
+- [Dashboard e reconciliação 07B](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md) — evidências 07A e correspondência entre 19 cenários relatados e roteiro original de 18 itens.
+
 - [README](../README.md), [AGENTS](../AGENTS.md), [decisões](DECISOES.md), [MVP](MVP.md), [produto](PRODUTO.md), [backlog](BACKLOG.md) e [roadmap](ROADMAP_PRODUTO.md).
 - [Arquitetura e dados](ARQUITETURA.md), [regras financeiras](REGRAS_FINANCEIRAS.md), [validação](VALIDACAO.md) e [exportação CSV](EXPORTACAO_CSV.md).
 - [Monetização](MONETIZACAO.md), [segurança e privacidade](SEGURANCA_PRIVACIDADE.md), [investigação Data Safety/Billing](SEGURANCA_DADOS_PLAY.md) e [release Play](RELEASE_PLAY_STORE.md).
@@ -37,6 +42,9 @@ Este índice reúne a documentação de produto, arquitetura, validação e hist
 - [Fase 16G — build Debug unificada](FASE16G_BUILD_UNIFICADA.md) — APK isolado, assinatura, hash e resultados de testes.
 - [Fase 17B — Interface Clean](FASE17B_INTERFACE_CLEAN.md) — layout de fotos e filtros sem ícones, validação e homologação relatada.
 - [Fase 17D — master consolidada](FASE17D_MASTER_CONSOLIDADA.md) — integração fast-forward, build Debug, testes no S22, hash e pendências da V15.
+- [Fase 04 V2 — navegação e projeção financeira](FASE04_NAVEGACAO_PROJECAO_FINANCEIRA_V2.md) — correção do retorno de Clientes, seleção de meses futuros e distinção entre venda, vencimento e pagamento.
+- [Fase 05 V2 — consolidação e regressão pré-release](FASE05_REGRESSAO_PRE_RELEASE_V2.md) — testes automatizados, homologação manual relatada, matriz de upgrade, avisos lint e pendências de CSV/Billing/dispositivo.
+- [Fase 06 V2 — exportação CSV da projeção financeira](FASE06_EXPORTACAO_PROJECAO_CSV_V2.md) — saída separada por `data_vencimento`, compatibilidade pt-BR/Excel, comparação sintética com a projeção e APK Debug.
 - [Fases 2–6](FASE2_SEGURANCA_CONFORMIDADE.md), [Fase 3](FASE3_REVISAO_HOMOLOGACAO.md), [Fase 4](FASE4_CORRECOES_TECNICAS.md), [Fase 5](FASE5_HOMOLOGACAO_CONFORMIDADE.md), [Fase 6B](FASE6B_HOMOLOGACAO_ANDROID.md), [homologação física V11](FASE6B1_HOMOLOGACAO_FISICA_V11.md) e [Fase 6C](FASE6C_SEGURANCA_DADOS_PLAY.md).
 - [Fases 9A–9E](FASE9A_POS_MERGE_PREPARACAO_ALPHA.md) ([9B](FASE9B_CONFORMIDADE_ALPHA_V12.md), [9C](FASE9C_AUDITORIA_DATA_SAFETY_BILLING.md), [9D](FASE9D_RESOLUCAO_DATA_SAFETY.md), [9E](FASE9E_RESPOSTA_GOOGLE_DATA_SAFETY.md)) e [Fase 9F — encerramento Data Safety e preparação Alpha](FASE9F_ENCERRAMENTO_DATA_SAFETY_ALPHA.md).
 - [Consolidação V12 7A](FASE7A_CONSOLIDACAO_V12.md), [preparação RC 7B](FASE7B_PREPARACAO_RC_V12.md), [Kotlin 7B.1](FASE7B1_COMPATIBILIDADE_KOTLIN.md), [diagnóstico debug 7B.2](FASE7B2_DIAGNOSTICO_BUILD_DEBUG.md), [validação APK 7B.3](FASE7B3_VALIDACAO_BUILD_POWERSHELL.md), [preparação 7C](FASE7C_PREPARACAO_V12.md), [auditoria 7D](FASE7D_AUDITORIA_PRE_RELEASE_V12.md), [chave 7D.1](FASE7D1_VALIDACAO_UPLOAD_KEY.md), [chave/Git 7D.2](FASE7D2_CHAVE_UPLOAD_E_RECONCILIACAO_GIT.md), [consolidação Git 7E](FASE7E_CONSOLIDACAO_GIT_V12.md), [commits 7F](FASE7F_COMMITS_V12.md), [integração 7G](FASE7G_INTEGRACAO_MASTER_V12.md), [integração/regressão 7H](FASE7H_INTEGRACAO_REGRESSAO_V12.md), [AAB 7I](FASE7I_AAB_V12.md) e [preparação Alpha 7J](FASE7J_PREPARACAO_ALPHA_V12.md).

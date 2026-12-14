@@ -1,5 +1,11 @@
 # Histórico de testes e qualidade
 
+## V2 — Fase 07A, dashboard simplificado (08/12/2026)
+
+Execução Windows 08/12 comprovada por logs/XMLs: 55/55 testes Debug e 55/55 Release aprovados, 0 falhas/erros/ignorados, inclusive métricas financeiras, quatro testes CSV e status `VENCIDO` nas duas variantes. Compilação AndroidTest passou (runtime pendente); lint 0 erros/68 avisos Debug e 0/70 Release; `assembleDebug` aprovado, 32 tarefas executadas. APK `.v2preview` validado, 7.347.411 bytes, SHA-256 `B508019A1FA84D609F888E46F5B8D90DE4F9272D66A78B52A6ECB886D5168F53`, assinatura Debug v2. O script inicialmente falhou após a matriz por estar em UTF-8 sem BOM; correção BOM/verificador passou casos sintáticos e funcionais em PowerShell 5.1/7. AndroidTest runtime e Galaxy S22 pendentes. Ver [relatório Fase 07A](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md).
+
+O proprietário relatou que a tentativa Windows inicial de 08/12 falhou em `:app:compileDebugKotlin`, antes dos testes; o log comprova três referências não resolvidas no expansor (`text`, `contentDescription`, `isSelected`). Causa: propriedades de Button usadas na lambda comum `() -> Unit` sem receiver. Callback corrigido com referência explícita; execução Windows posterior comprovou compilação/matriz aprovadas. Ver resultado Fase07A acima.
+
 Este documento registra resultados documentados no momento de cada fase. Não transforma teste antigo em aprovação do código atual, nem compilação AndroidTest em execução instrumentada.
 
 | Marco | Cobertura/resultado documentado | Limite |
@@ -56,3 +62,28 @@ Na branch `feature/fase17b-interface-clean`, commit `21e5f824914339944efd6110ad9
 ## Fase 17D — build consolidada da master (26/10/2026)
 
 No commit de código `21e5f824914339944efd6110ad91a0082178aad7`, passaram novamente 46/46 testes unitários Debug e Release, `compileDebugAndroidTestKotlin`, `assembleDebug` e lint Debug/Release (0 erros). No S22, com o runner correspondente ao mesmo commit instalado por `adb install -r`, passaram 38/38 testes de backup sintético, 1/1 teste de persistência e 20/20 testes `final-ui`. A integração não alterou a V14 oficial nem os metadados 14/1.0.14. A build paralela não valida compras Billing reais; intents reais de câmera/galeria não foram executados. O APK local e os limites estão no [relatório Fase 17D](FASE17D_MASTER_CONSOLIDADA.md).
+
+## V2 — Fase 04, espaçamento de fotos (04/12/2026)
+
+Na branch `feature/v2.0-integracao`: 46/46 unitários Debug e Release, compilação AndroidTest, lint Debug (0 erros/65 avisos), lint Release (0 erros/67 avisos) e `assembleDebug` passaram. AndroidTest runtime e validação manual não executados: `adb devices -l` não listou dispositivos. APK `.v2preview`, metadados, assinatura e SHA-256 estão em [FASE04_ESPACAMENTO_FOTOS_NOVA_VENDA.md](FASE04_ESPACAMENTO_FOTOS_NOVA_VENDA.md).
+
+## V2 — Fase 05, consolidação e regressão pré-release (07/12/2026)
+
+Na branch `feature/v2.0-integracao`, HEAD `8def2030eb51bd7e9f6210440058a04c9e3befcc`: os seis alvos `testDebugUnitTest`, `testReleaseUnitTest`, `compileDebugAndroidTestKotlin`, `lintDebug`, `lintRelease` e `assembleDebug` terminaram `BUILD SUCCESSFUL`; unitários 49/49 por variante estavam up-to-date, lint 0 erros/65 avisos Debug e 0 erros/67 Release. ADB não listou dispositivos. Instrumentação runtime, CRUD, fotos/câmera/galeria, exportação, WhatsApp, backup/restauração, reinício e atualização oficial **NÃO EXECUTADOS** nesta fase. O proprietário RELATOU aprovação no Galaxy S22 para rotas de Clientes/Histórico, meses futuros e projeções março/abril 2027 nos valores registrados no relatório Fase 05. Não representa aprovação integral nem AndroidTest runtime. `git diff --check` passou. Ver [relatório](FASE05_REGRESSAO_PRE_RELEASE_V2.md).
+
+## V2 — Fase 04, navegação e projeção financeira (07/12/2026)
+
+Execução final na branch `feature/v2.0-integracao`: Debug 49/49 e Release 49/49 testes unitários; `compileDebugAndroidTestKotlin`, lint Debug (0 erros/65 avisos), lint Release (0 erros/67 avisos) e `assembleDebug` passaram. AndroidTest runtime **NÃO EXECUTADO**; `adb devices -l` não listou hardware/emulador. Testes acrescentados cobrem retorno Menu/Clientes/Histórico, indicadores futuros e cenário sintético 07/12/2026 de R$ 900,00 em 3 parcelas, consultando vencimentos retornados da base SQLite de teste, pagamentos parcial/quitado, múltiplos clientes e ausência de duplicidade. O runner no dispositivo continua pendente. Detalhes do APK e riscos em [FASE04_NAVEGACAO_PROJECAO_FINANCEIRA_V2.md](FASE04_NAVEGACAO_PROJECAO_FINANCEIRA_V2.md).
+
+## V2 — Fase 06, exportação CSV da projeção (07/12/2026)
+
+Na branch `feature/v2.0-integracao`, HEAD de base `8def2030`, passaram os seis alvos Gradle; unitários 52/52 Debug e Release, AndroidTest compilado, lint 0 erros/65 avisos Debug e 0/67 Release, assembleDebug. Testes sintéticos março/abril 2027, parcial/quitada, vazios, virada de ano, repetição, Unicode, escaping/BOM e totais comparados com `FinancialProjection` em centavos passaram. Parser CSV Python validou uma fixture gerada pelo Kotlin. ADB sem dispositivo; runtime, seletor SAF, Excel real e tema em aparelho **NÃO EXECUTADOS**. APK e detalhes em [Fase 06](FASE06_EXPORTACAO_PROJECAO_CSV_V2.md).
+
+### Fase 06F — execução Windows e correção da fixture `VENCIDO` (08/12/2026)
+
+O proprietário informou `help --offline` aprovado e executou `:app:testDebugUnitTest --rerun-tasks`; os 12 XMLs Debug somam 53 testes, 1 falha, 0 erros e 0 ignorados. Na classe de exportação, 3/4 casos passaram. O XML (`2026-12-08T14:20:37Z`) registra esperado `VENCIDO`, encontrado `PAGO PARCIALMENTE` em `overdueStatusMatchesTheExistingInstallmentState`. Causa: fixture com vencimento 15/12/2026 e referência de hoje 07/12/2026. A referência foi ajustada para 20/12/2026, sem alterar o exportador/regra ou valores. Correção ainda sem reexecução; restante da matriz e APK permanecem pendentes. Ver [relatório Fase 06F](FASE06F_BUILD_WINDOWS_V2.md).
+
+Na reexecução Windows posterior em 08/12, os logs comprovam os seis alvos: 53/53 testes Debug e 53/53 Release, VENCIDO/CSV aprovados, AndroidTest compilado, lint 0 erros (66/68 avisos) e assembleDebug com 32 tarefas executadas. O APK final `.v2preview` foi verificado com `aapt`/`apksigner`: 7.343.275 bytes, SHA-256 `837D0282D396E20061D597332F400E678FC91F6A0E85050856E30612DB49E37E`, assinatura Debug v2. A falha pós-build foi falso negativo do verificador do rótulo, corrigido para captura UTF-8 e comparação exata em campos localizados; a causa de baixo nível não foi possível determinar sem o badging bruto da execução falha. AndroidTest runtime não foi executado. Evidência e limites em [relatório Fase 06F](FASE06F_BUILD_WINDOWS_V2.md).
+## 12/12/2026 — Reconciliação da homologação manual V2.0 Fase 07B
+
+O proprietário declarou 19/19 cenários manuais aprovados no Galaxy S22, zero falhas relatadas. A primeira mensagem informou 17 aprovados e dois não executados; a segunda informou a aprovação dos dois restantes. Sem logs/capturas individuais; classificação **HOMOLOGAÇÃO MANUAL RELATADA PELO PROPRIETÁRIO — GALAXY S22**. A correspondência com o roteiro anterior de 18 itens está documentada em [FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md). Não inferir aprovação de itens sem correspondência direta. AndroidTest runtime e cenários destrutivos não foram cobertos por essa declaração.

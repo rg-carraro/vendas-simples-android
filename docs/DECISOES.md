@@ -2,6 +2,12 @@
 
 Registro inicial: 29/09/2026. “Proposto” não significa aprovado nem implementado.
 
+## V2.0 — escopo Produtos e homologação 07B (12/12/2026)
+
+- **Requisito do proprietário:** catálogo local sem estoque, venda com múltiplos itens (catálogo ou manual), quantidade, subtotais, ajuste manual do total, cadastro rápido de cliente e preservação do snapshot financeiro. Uma venda com vários itens conta uma vez no limite FREE. Registro e proposta técnica em [arquitetura 07C](FASE07C_ARQUITETURA_PRODUTOS_V2.md); não houve implementação ou migração.
+- **Relato do proprietário:** homologação manual 07B 19/19 no Galaxy S22, primeiro 17 aprovados + 2 pendentes e depois 2 aprovados. Classificar como relato, sem logs/capturas individuais. Roteiro anterior tem 18 itens; itens sem correspondência direta seguem não comprovados por esse conjunto. Ver reconciliação na [Fase 07A/07B](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md).
+- **Proposta, não decisão aprovada:** snapshot imutável por item, arquivamento de produto referenciado, dinheiro em centavos, migração versionada e atualização coordenada de backup/validador. Cabeçalho lógico/FKs, sinal do ajuste, edição após pagamento, exclusão e CSV compatível continuam pendentes de decisão antes da 07D.
+
 ## Confirmado pelo pedido atual
 
 | ID | Decisão |
@@ -98,3 +104,19 @@ O detalhamento e as dependências estão em [Roadmap](ROADMAP_PRODUTO.md), [Pend
 ## Implementação V14 em validação — 19/10/2026
 
 Na branch isolada `feature/v14-pdf-identidade-privacidade`, a implementação local removeu o atalho duplicado da política no menu e manteve o acesso em Sobre; os três pontos de exportação PDF identificados convergem para um gerador paginado, que recebeu ícone oficial, nome/fallback e identificação sutil apenas na primeira página. Os testes e builds desta branch estão em validação; não é integração na master nem distribuição. Ver [relatório funcional da Fase 14](FASE14_FUNCIONAL_PDF_PRIVACIDADE.md).
+
+## Requisitos aprovados para V2 — Fase 04 (07/12/2026)
+
+Pedido anexado do proprietário autoriza corrigir o retorno de Clientes para o Menu Principal, preservar Histórico → Clientes, oferecer os meses seguintes e calcular projeção por `data_vencimento`, distinguindo vendas (`data_venda`) e pagamentos (`data_pagamento`). Vendas realizadas, vencimentos, pagos acumulados e saldo pendente devem permanecer semanticamente distintos. Implementação local na `feature/v2.0-integracao`; schema SQLite 3, Billing, backup, IDs e versionamento Release preservados. Aguardando homologação do proprietário antes de preparar Release V2.0. Fórmulas e evidências em [relatório Fase 04](FASE04_NAVEGACAO_PROJECAO_FINANCEIRA_V2.md).
+
+## Registro da Fase 05 — 07/12/2026
+
+O proprietário relatou homologação manual no Galaxy S22 para rotas Clientes/Histórico, seleção de meses futuros e projeções março/2027 R$ 158,34 e abril/2027 R$ 125,00. O registro é exclusivamente **RELATADO PELO PROPRIETÁRIO** e não cobre os demais fluxos nem instrumentação runtime. A auditoria constatou que a projeção mensal usa vencimentos/pagamentos reais, enquanto “Exportar CSV Deste Mês” permanece coorte por `data_venda`; não houve mudança do CSV. Fica **pendente decisão de escopo** sobre oferecer exportação mensal de vencimentos/pagamentos, sem reclassificar ou sobrescrever a decisão histórica do total pago acumulado. Até resolver CSV e executar runtime/upgrade/Billing oficial, a recomendação é NO-GO para preparar Release. Ver [Fase 05](FASE05_REGRESSAO_PRE_RELEASE_V2.md).
+
+## Requisito implementado — Fase 06 (07/12/2026)
+
+O proprietário solicitou exportação distinta “Exportar previsão CSV”, filtrada pelas parcelas com `data_vencimento` no mês financeiro selecionado, com valor/pago/saldo/status por parcela e indicação de retrato, preservando o CSV histórico. A implementação usa SAF e `FinancialProjection`; CSV anterior, schema 3, pagamentos, PDF, Billing e regras comerciais ficam preservados. Testes sintéticos comparam totais à projeção. Homologação em aparelho/Excel permanece pendente. Ver [relatório Fase 06](FASE06_EXPORTACAO_PROJECAO_CSV_V2.md).
+
+## Requisito aprovado — Fase 07A (08/12/2026)
+
+O pedido do proprietário define três indicadores iniciais do Financeiro: vendido por `data_venda` na competência; saldo a receber de parcelas por `data_vencimento` nessa competência, abatendo pagamentos; e saldo aberto global de todas as parcelas. Cálculos permanecem em centavos, cada parcela conta uma vez, saldo projetado negativo é limitado a zero e o seletor mantém competência persistida. Indicadores, gráficos, projeções, pagamentos recebidos, relatórios, PDF e CSVs existentes ficam na seção expansível “Detalhamento financeiro”. Schema, dados, Billing e Release não devem ser alterados. Implementação local pendente da matriz e homologação; evidência em [Fase 07A](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md).

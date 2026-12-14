@@ -27,6 +27,18 @@ Se o problema persistir, importar **o arquivo original**, sem copiar o texto já
 
 No Excel, a opção com BOM favorece a abertura direta conforme a [orientação oficial da Microsoft](https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel). Se falhar, no Excel de computador usar Dados → De Texto/CSV, selecionar UTF-8/65001, delimitador `;` e localidade brasileira. CSV não contém estilos nem tipos de célula: datas e números dependem das opções de importação/localidade.
 
+## Previsão financeira por vencimento — V2 Fase 06
+
+A ação **Exportar previsão CSV** no Financeiro é uma exportação separada do `SalesCsvExporter` histórico. Usa o mês financeiro selecionado e somente parcelas cuja `data_vencimento` pertence à competência. Produz UTF-8 com BOM no fluxo do seletor de destino, delimitador `;`, CRLF e valores com duas casas decimais e vírgula. O cabeçalho contém Cliente, Descrição da venda, Identificador da venda/parcela, Número da parcela, Data da compra, Data de vencimento, Valor da parcela, Total pago na parcela, Saldo a receber e Status da parcela. Cada linha de dado corresponde a uma parcela; IDs pai/filho são informativos, sem agrupamento ou duplicação por venda. Os status seguem o estado existente (`QUITADO`, `VENCIDO`, `PAGO PARCIALMENTE`, `EM ABERTO`).
+
+O CSV começa com um registro de aviso informando que é retrato no momento da exportação e que vencimentos previstos não garantem recebimento. O saldo exportado é `max(valor da parcela - total pago, 0)` em centavos, derivado das linhas já carregadas e da projeção existente. Pagamentos, datas, banco e schema não são alterados. Meses sem vencimentos produzem aviso e cabeçalho, sem linhas de parcela. A exportação solicita destino pelo seletor de documentos Android e não compartilha automaticamente nem envia dados.
+
+Esta saída não altera “Exportar CSV Deste Mês”, que permanece coorte por `data_venda`, nem PDF, relatórios por cliente/período ou CSV geral.
+
+### Validação sintética Fase 06
+
+Testes Kotlin geram/parsing CSV e comparam os totais de valor e saldo em centavos com `FinancialProjection` para março/2027; cobrem também abril/2027, mês vazio/competência inválida, parcial, quitação, múltiplos clientes e parcelas, dezembro/janeiro, escaping, Unicode, BOM, decimal brasileiro e repetição determinística. Um arquivo real gerado por teste foi lido com parser CSV independente Python, incluindo estrutura, codificação e centavos. Isso não substitui abertura do CSV no Excel ou homologação Android do seletor de destino.
+
 ## Evidências e limites
 
 Testes Kotlin conferem bytes, BOM opcional, Unicode, dinheiro, datas e escaping. `tools/validar_csv_v11.py` lê ambos os arquivos realmente gerados pelo Kotlin com o parser padrão do Python e verifica igualdade de registros/colunas/valores. Isso não comprova abertura em Google Planilhas Android ou Excel reais. Resultados atuais, pendências e checklist em [RELEASE_V11.md](RELEASE_V11.md).

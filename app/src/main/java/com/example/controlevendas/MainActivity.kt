@@ -136,6 +136,17 @@ class MainActivity : AppCompatActivity() {
                 }
             }.show()
     }
+    private val criarArquivoProjecaoCsv = registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri == null) return@registerForActivityResult
+        val month = mesDashboardSelecionado ?: financialReportPreferences.selectedMonth() ?: mesAtual
+        runCatching {
+            salvarProjecaoCsvNoUri(uri, month)
+        }.onSuccess {
+            Toast.makeText(this, "Previsão CSV de $month salva.", Toast.LENGTH_LONG).show()
+        }.onFailure {
+            Toast.makeText(this, "Erro ao salvar previsão CSV.", Toast.LENGTH_LONG).show()
+        }
+    }
 
     private var vendasCache: List<VendaRelatorio> = emptyList()
     private lateinit var setaVoltar: ImageButton
@@ -159,8 +170,15 @@ class MainActivity : AppCompatActivity() {
     private var relatorioFim: String? = null
 
     private val businessPreferences by lazy { BusinessPreferences(this) }
+    private val financialReportPreferences by lazy { FinancialReportPreferences(this) }
     private lateinit var businessTitle: TextView
     private val moeda = CurrencyFormatter()
+
+    private fun selecionarMesFinanceiro(month: String) {
+        mesDashboardSelecionado = month
+        mesResumoSelecionado = month
+        financialReportPreferences.selectMonth(month)
+    }
 
     private fun parseCentavos(texto: String): Long? {
         val normalizado = texto.trim().replace(".", "").replace(",", ".")
@@ -433,13 +451,13 @@ class MainActivity : AppCompatActivity() {
         statusText.text = "Menu Principal"
 
         val linha1 = linhaBotoes()
-        linha1.addView(botaoQuadrado("Vendas", "Lista", 1f) { abrirListaVendas() })
         linha1.addView(botaoQuadrado("Nova", "Venda", 1f) { abrirNovaVendaOuDesbloqueio() })
+        linha1.addView(botaoQuadrado("Vendas", "Lista", 1f) { abrirListaVendas() })
         content.addView(linha1)
 
         val linha2 = linhaBotoes()
-        linha2.addView(botaoQuadrado("Financeiro", "Relatórios", 1f) { abrirDashboardFinanceiro() })
         linha2.addView(botaoQuadrado("Clientes", "Histórico", 1f) { abrirResumoClientes() })
+        linha2.addView(botaoQuadrado("Financeiro", "Relatórios", 1f) { abrirDashboardFinanceiro() })
         content.addView(linha2)
 
     }
@@ -1066,21 +1084,59 @@ class MainActivity : AppCompatActivity() {
 private fun abrirDashboardFinanceiro() {
         telaAtual = "dashboard"
         content.removeAllViews()
-        val mesSelecionado = mesDashboardSelecionado ?: mesAtual
+        val mesSelecionado = mesDashboardSelecionado ?: financialReportPreferences.selectedMonth() ?: mesAtual
+        mesDashboardSelecionado = mesSelecionado
         val vendasDashboard = vendasCache.filter { (it.data_venda ?: "").startsWith(mesSelecionado) }
-        statusText.text = "Financeiro e Relatórios"
+        statusText.text = "Financeiro"
 
         configurarRetorno { abrirMenuPrincipal() }
         content.addView(linhaResponsiva(
-            texto("Mês do relatório", 14f, true).apply { gravity = Gravity.CENTER_VERTICAL; minHeight = dp(48) },
+            texto("Competência", 14f, true).apply { gravity = Gravity.CENTER_VERTICAL; minHeight = dp(48) },
             botaoRelatorio("$mesSelecionado ▾") { abrirSelecionarMesDashboard() }.apply {
                 contentDescription = "Selecionar mês do financeiro: $mesSelecionado"
             }
         ), margemCardResumo())
 
-        val totalVendido = vendasDashboard.sumOf { it.valor_total }
+        val totalVendido = FinancialProjection.soldInMonth(vendasCache, mesSelecionado)
+        val parcelasVencendo = FinancialProjection.due(vendasCache, mesSelecionado)
+        val totalVencimentos = parcelasVencendo.sumOf { it.valor_total }
+        val totalPendenteVencimentos = FinancialProjection.outstanding(vendasCache, mesSelecionado)
+        val totalPendenteGlobal = FinancialProjection.totalOutstanding(vendasCache)
+
+        content.addView(criarCardResumo(
+            "Vendido no mês", moeda.format(totalVendido), "Soma das parcelas pela data da venda."
+        ) { abrirDetalhamentoFinanceiro("dashboard", "vendido") }, margemCardResumo())
+        content.addView(criarCardResumo(
+            "A receber no mês", moeda.format(totalPendenteVencimentos), "Parcelas com vencimento nesta competência, menos pagamentos."
+        ) { abrirDetalhamentoFinanceiro("dashboard", "a_receber_mes") }, margemCardResumo())
+        content.addView(criarCardResumo(
+            "Total a receber de clientes", moeda.format(totalPendenteGlobal), "Saldo pendente de todas as competências."
+        ) { abrirDetalhamentoFinanceiro("dashboard", "total_a_receber") }, margemCardResumo())
+
+        val detalhes = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            tag = "financial-dashboard-details"
+        }
+        val expansor = botaoRelatorio("Detalhamento financeiro ▸") {}
+        expansor.tag = "financial-dashboard-details-toggle"
+        expansor.contentDescription = "Expandir detalhamento financeiro"
+        expansor.setOnClickListener {
+            val expandir = detalhes.visibility != View.VISIBLE
+            detalhes.visibility = if (expandir) View.VISIBLE else View.GONE
+            expansor.text = "Detalhamento financeiro ${if (expandir) "▾" else "▸"}"
+            expansor.contentDescription = if (expandir) "Recolher detalhamento financeiro" else "Expandir detalhamento financeiro"
+            expansor.isSelected = expandir
+        }
+        content.addView(expansor, margemCardResumo())
+        content.addView(detalhes, margemCardResumo())
+
+        fun adicionarIndicadorDetalhado(titulo: String, valor: String, acao: (() -> Unit)? = null) {
+            detalhes.addView(criarCardResumo(titulo, valor, acao = acao), margemCardResumo())
+        }
+
         val totalRecebido = vendasDashboard.sumOf { it.total_pago }
-        val totalReceber = vendasDashboard.sumOf { it.saldo }
+        val totalSaldoVendas = vendasDashboard.sumOf { it.saldo }
         val clientesDebito = vendasDashboard
             .filter { it.saldo > 0L }
             .mapNotNull { it.nome_cliente }
@@ -1088,27 +1144,74 @@ private fun abrirDashboardFinanceiro() {
             .size
         val vendasVencidas = vendasDashboard.count { estaVencida(it) }
 
-        content.addView(linhaIndicadores(
-            cardDashboard("Total vendido", moeda.format(totalVendido), 1f) { abrirDetalhamentoFinanceiro("dashboard", "vendido") },
-            cardDashboard("Total recebido", moeda.format(totalRecebido), 1f) { abrirDetalhamentoFinanceiro("dashboard", "recebido") }
-        ))
-        content.addView(linhaIndicadores(
-            cardDashboard("A receber", moeda.format(totalReceber), 1f) { abrirDetalhamentoFinanceiro("dashboard", "faltante") },
-            cardDashboard("Clientes com saldo", clientesDebito.toString(), 1f) { abrirDetalhamentoFinanceiro("dashboard", "clientes_debito") }
-        ))
-        content.addView(linhaIndicadores(
-            cardDashboard("Vencidas", vendasVencidas.toString(), 1f) { abrirDetalhamentoFinanceiro("dashboard", "vencidos") },
-            cardDashboard("Cards do mês", vendasDashboard.size.toString(), 1f) { abrirDetalhamentoFinanceiro("dashboard", "todos") }
-        ))
+        detalhes.addView(texto("Indicadores financeiros", 17f, true), margemCardResumo())
+        adicionarIndicadorDetalhado("Total vendido pelas vendas do mês", moeda.format(totalVendido)) {
+            abrirDetalhamentoFinanceiro("dashboard", "vendido")
+        }
+        adicionarIndicadorDetalhado("Pago acumulado dessas vendas", moeda.format(totalRecebido)) {
+            abrirDetalhamentoFinanceiro("dashboard", "recebido")
+        }
+        adicionarIndicadorDetalhado("Saldo atual dessas vendas", moeda.format(totalSaldoVendas)) {
+            abrirDetalhamentoFinanceiro("dashboard", "faltante")
+        }
+        adicionarIndicadorDetalhado("Clientes com saldo", clientesDebito.toString()) {
+            abrirDetalhamentoFinanceiro("dashboard", "clientes_debito")
+        }
+        adicionarIndicadorDetalhado("Vendas vencidas", vendasVencidas.toString()) {
+            abrirDetalhamentoFinanceiro("dashboard", "vencidos")
+        }
+        adicionarIndicadorDetalhado("Vendas registradas no mês", vendasDashboard.size.toString()) {
+            abrirDetalhamentoFinanceiro("dashboard", "todos")
+        }
+        adicionarIndicadorDetalhado("Parcelas com vencimento no mês", moeda.format(totalVencimentos)) {
+            abrirDetalhamentoFinanceiro("dashboard", "vencimentos")
+        }
 
-        adicionarGraficoDashboard(totalVendido, totalRecebido, totalReceber)
-
-        content.addView(linhaResponsiva(
-            botaoRelatorio("Relatório por período") { abrirFiltroResumoPeriodo() },
-            botaoRelatorio("Gerar PDF financeiro") {
-                gerarPdfResumo(vendasDashboard, "resumo_vendas_simples_${mesSelecionado}.pdf", mesSelecionado)
+        val pagamentosDoMes = vendasCache.flatMap { venda ->
+            venda.pagamentos.filter { it.data_pagamento?.startsWith("$mesSelecionado-") == true }
+                .map { venda to it }
+        }.sortedBy { it.second.data_pagamento.orEmpty() }
+        val totalPagamentosDoMes = FinancialProjection.receivedByPaymentDate(vendasCache, mesSelecionado)
+        adicionarIndicadorDetalhado("Pagamentos recebidos no mês", moeda.format(totalPagamentosDoMes))
+        detalhes.addView(texto("Pagamentos registrados por data de recebimento", 15f, true), margemCardResumo())
+        if (pagamentosDoMes.isEmpty()) {
+            detalhes.addView(texto("Nenhum pagamento registrado nesta competência.", 14f, false), margemCard())
+        } else {
+            pagamentosDoMes.forEach { (venda, pagamento) ->
+                val identificador = "${venda.id_venda_pai ?: venda.id_venda.toLong()} / ${venda.parcela_atual ?: 1}"
+                detalhes.addView(texto(
+                    "${BrazilianDates.display(pagamento.data_pagamento.orEmpty())} · ${venda.nome_cliente.orEmpty()} · $identificador · ${moeda.format(pagamento.valor_pago)}",
+                    14f,
+                    false
+                ).apply { setPadding(dp(12), dp(8), dp(12), dp(8)) }, margemCard())
             }
-        ), margemCardResumo())
+        }
+
+        detalhes.addView(texto("Projeção por vencimento em $mesSelecionado", 17f, true), margemCardResumo())
+        detalhes.addView(texto(
+            "O valor considera as parcelas que vencem no mês e desconta pagamentos parciais ou quitações.", 14f, false
+        ), margemCard())
+        adicionarIndicadorDetalhado("Valor original das parcelas", moeda.format(totalVencimentos)) {
+            abrirDetalhamentoFinanceiro("dashboard", "vencimentos")
+        }
+        adicionarIndicadorDetalhado("Saldo pendente das parcelas", moeda.format(totalPendenteVencimentos)) {
+            abrirDetalhamentoFinanceiro("dashboard", "a_receber_mes")
+        }
+        adicionarGraficoDashboard(totalVendido, totalRecebido, totalSaldoVendas, totalVencimentos, totalPendenteVencimentos, detalhes)
+
+        detalhes.addView(texto("Relatórios e exportações", 17f, true), margemCardResumo())
+        detalhes.addView(botaoRelatorio("Relatório mensal") { abrirResumoMes() }, margemCardResumo())
+        detalhes.addView(botaoRelatorio("Relatório por período") { abrirFiltroResumoPeriodo() }, margemCardResumo())
+        detalhes.addView(botaoRelatorio("Gerar PDF financeiro") {
+            gerarPdfResumo(vendasDashboard, "resumo_vendas_simples_${mesSelecionado}.pdf", mesSelecionado)
+        }, margemCardResumo())
+        detalhes.addView(botaoRelatorio("Exportar CSV tradicional") {
+            exportarCsvResumo(vendasDashboard, "resumo_${mesSelecionado}.csv")
+        }, margemCardResumo())
+        detalhes.addView(botaoRelatorio("Exportar previsão CSV") {
+            val month = mesDashboardSelecionado ?: financialReportPreferences.selectedMonth() ?: mesAtual
+            criarArquivoProjecaoCsv.launch("previsao_financeira_$month.csv")
+        }, margemCardResumo())
     }
 
     private fun abrirDetalhamentoFinanceiro(origem: String, metrica: String) {
@@ -1117,19 +1220,27 @@ private fun abrirDashboardFinanceiro() {
         telaAtual = "financeiro_detalhe"
         content.removeAllViews()
 
-        val base = when (origem) {
-            "dashboard" -> vendasCache.filter {
-                (it.data_venda ?: "").startsWith(mesDashboardSelecionado ?: mesAtual)
+        val base = when {
+            metrica == "total_a_receber" -> vendasCache
+            else -> when (metrica) {
+                "vencimentos", "a_receber_mes" -> FinancialProjection.due(
+                    vendasCache, if (origem == "mensal") mesResumoSelecionado ?: mesAtual else mesDashboardSelecionado ?: mesAtual
+                )
+                else -> when (origem) {
+                    "dashboard" -> vendasCache.filter {
+                        (it.data_venda ?: "").startsWith(mesDashboardSelecionado ?: mesAtual)
+                    }
+                    "mensal" -> vendasCache.filter {
+                        (it.data_venda ?: "").startsWith(mesResumoSelecionado ?: mesAtual)
+                    }
+                    "periodo" -> vendasCache.filter { venda ->
+                        val data = venda.data_venda ?: ""
+                        (relatorioInicio?.let { data >= it } ?: true) &&
+                            (relatorioFim?.let { data <= it } ?: true)
+                    }
+                    else -> vendasCache
+                }
             }
-            "mensal" -> vendasCache.filter {
-                (it.data_venda ?: "").startsWith(mesResumoSelecionado ?: mesAtual)
-            }
-            "periodo" -> vendasCache.filter { venda ->
-                val data = venda.data_venda ?: ""
-                (relatorioInicio?.let { data >= it } ?: true) &&
-                    (relatorioFim?.let { data <= it } ?: true)
-            }
-            else -> vendasCache
         }
 
         val lista = base.filter { venda ->
@@ -1138,6 +1249,9 @@ private fun abrirDashboardFinanceiro() {
                 "faltante", "abertos", "clientes_debito" -> venda.saldo > 0L
                 "vencidos" -> estaVencida(venda)
                 "quitados" -> venda.total_pago >= venda.valor_total && venda.valor_total > 0L
+                "vencimentos" -> true
+                "a_receber_mes" -> venda.saldo > 0L
+                "total_a_receber" -> venda.saldo > 0L
                 else -> true
             }
         }.sortedByDescending { it.data_vencimento ?: "" }
@@ -1145,23 +1259,30 @@ private fun abrirDashboardFinanceiro() {
         val titulo = when (metrica) {
             "vendido" -> "Total vendido"
             "recebido" -> "Total recebido"
-            "faltante" -> "Saldo a receber"
+            "faltante" -> if (origem == "dashboard" || origem == "mensal") "Saldo atual das vendas" else "Saldo a receber"
             "abertos" -> "Cards em aberto"
             "vencidos" -> "Cards vencidos"
             "quitados" -> "Cards quitados"
             "clientes_debito" -> "Clientes"
+            "vencimentos" -> "Parcelas com vencimento no mês"
+            "a_receber_mes" -> "A receber no mês"
+            "total_a_receber" -> "Total a receber de clientes"
             else -> "Todos os cards"
         }
-        val periodo = when (origem) {
-            "dashboard" -> mesDashboardSelecionado ?: mesAtual
-            "mensal" -> mesResumoSelecionado ?: mesAtual
-            "periodo" -> "${BrazilianDates.display(relatorioInicio ?: "...")} até ${BrazilianDates.display(relatorioFim ?: "...")}"
+        val periodo = when {
+            metrica == "total_a_receber" -> "Todos os vencimentos"
+            origem == "dashboard" -> mesDashboardSelecionado ?: mesAtual
+            origem == "mensal" -> mesResumoSelecionado ?: mesAtual
+            origem == "periodo" -> "${BrazilianDates.display(relatorioInicio ?: "...")} até ${BrazilianDates.display(relatorioFim ?: "...")}"
             else -> "Todos os períodos"
         }
         val total = when (metrica) {
             "vendido" -> moeda.format(lista.sumOf { it.valor_total })
             "recebido" -> moeda.format(lista.sumOf { it.total_pago })
             "faltante" -> moeda.format(lista.sumOf { it.saldo })
+            "vencimentos" -> moeda.format(lista.sumOf { it.valor_total })
+            "a_receber_mes" -> moeda.format(lista.sumOf { it.saldo.coerceAtLeast(0L) })
+            "total_a_receber" -> moeda.format(FinancialProjection.totalOutstanding(lista))
             "clientes_debito" -> lista.mapNotNull { it.nome_cliente }.distinct().size.toString()
             else -> lista.size.toString()
         }
@@ -1185,22 +1306,12 @@ private fun abrirDashboardFinanceiro() {
     }
 
     private fun abrirSelecionarMesDashboard() {
-        val mesesDisponiveis = vendasCache
-            .mapNotNull { it.data_venda }
-            .filter { it.length >= 7 }
-            .map { it.substring(0, 7) }
-            .distinct()
-            .sortedDescending()
-
-        if (mesesDisponiveis.isEmpty()) {
-            Toast.makeText(this, "Nenhum mês encontrado.", Toast.LENGTH_SHORT).show()
-            return
-        }
+        val mesesDisponiveis = FinancialProjection.availableMonths(vendasCache, mesAtual)
 
         MaterialAlertDialogBuilder(this)
             .setTitle("Mês Do Financeiro")
             .setItems(mesesDisponiveis.toTypedArray()) { _, which ->
-                mesDashboardSelecionado = mesesDisponiveis[which]
+                selecionarMesFinanceiro(mesesDisponiveis[which])
                 abrirDashboardFinanceiro()
             }
             .setNegativeButton("Cancelar", null)
@@ -1310,8 +1421,10 @@ private fun abrirResumoMes() {
 
         configurarRetorno { abrirDashboardFinanceiro() }
 
-        val mesSelecionado = mesResumoSelecionado ?: mesAtual
+        val mesSelecionado = mesResumoSelecionado ?: financialReportPreferences.selectedMonth() ?: mesAtual
+        mesResumoSelecionado = mesSelecionado
         val vendasMes = vendasCache.filter { (it.data_venda ?: "").startsWith(mesSelecionado) }
+        val vencimentosMes = FinancialProjection.due(vendasCache, mesSelecionado)
 
         content.addView(botaoVoltar("Selecionar Outro Mês") { abrirSelecionarMesResumo() })
 
@@ -1331,12 +1444,19 @@ private fun abrirResumoMes() {
         adicionarCardResumo("Total Vendido No Mês", moeda.format(vendasMes.sumOf { it.valor_total })) {
             abrirDetalhamentoFinanceiro("mensal", "vendido")
         }
-        adicionarCardResumo("Total Recebido No Mês", moeda.format(vendasMes.sumOf { it.total_pago })) {
+        adicionarCardResumo("Pago acumulado das vendas do mês", moeda.format(vendasMes.sumOf { it.total_pago })) {
             abrirDetalhamentoFinanceiro("mensal", "recebido")
         }
-        adicionarCardResumo("Faltante Do Mês", moeda.format(vendasMes.sumOf { it.saldo })) {
+        adicionarCardResumo("Saldo atual das vendas do mês", moeda.format(vendasMes.sumOf { it.saldo })) {
             abrirDetalhamentoFinanceiro("mensal", "faltante")
         }
+        adicionarCardResumo("Parcelas com vencimento no mês", moeda.format(vencimentosMes.sumOf { it.valor_total })) {
+            abrirDetalhamentoFinanceiro("mensal", "vencimentos")
+        }
+        adicionarCardResumo("A receber no mês", moeda.format(vencimentosMes.sumOf { it.saldo.coerceAtLeast(0L) })) {
+            abrirDetalhamentoFinanceiro("mensal", "a_receber_mes")
+        }
+        adicionarCardResumo("Pagamentos registrados no mês", moeda.format(FinancialProjection.receivedByPaymentDate(vendasCache, mesSelecionado)))
 
         content.addView(botaoVoltar("Gerar PDF Deste Mês") {
             gerarPdfResumo(vendasMes, "resumo_${mesSelecionado}.pdf", mesSelecionado)
@@ -1347,22 +1467,12 @@ private fun abrirResumoMes() {
     }
 
     private fun abrirSelecionarMesResumo() {
-        val mesesDisponiveis = vendasCache
-            .mapNotNull { it.data_venda }
-            .filter { it.length >= 7 }
-            .map { it.substring(0, 7) }
-            .distinct()
-            .sortedDescending()
-
-        if (mesesDisponiveis.isEmpty()) {
-            Toast.makeText(this, "Nenhum mês encontrado.", Toast.LENGTH_SHORT).show()
-            return
-        }
+        val mesesDisponiveis = FinancialProjection.availableMonths(vendasCache, mesAtual)
 
         MaterialAlertDialogBuilder(this)
             .setTitle("Selecionar Mês")
             .setItems(mesesDisponiveis.toTypedArray()) { _, which ->
-                mesResumoSelecionado = mesesDisponiveis[which]
+                selecionarMesFinanceiro(mesesDisponiveis[which])
                 abrirResumoMes()
             }
             .setNegativeButton("Cancelar", null)
@@ -1375,7 +1485,7 @@ private fun abrirResumoMes() {
         content.removeAllViews()
         statusText.text = "Relatório Por Cliente"
 
-        configurarRetorno { abrirDashboardFinanceiro() }
+        configurarRetorno { abrirMenuPrincipal() }
 
         val pesquisaCliente = campo("Pesquisar Cliente").apply {
             setText(filtroClienteResumo)
@@ -1585,17 +1695,20 @@ private fun cobrarViaWhatsApp(venda: VendaRelatorio) {
 
 
 
-    private fun adicionarGraficoDashboard(totalVendido: Long, totalRecebido: Long, totalReceber: Long) {
-        val maxValor = maxOf(totalVendido, totalRecebido, totalReceber, 1L)
+    private fun adicionarGraficoDashboard(
+        totalVendido: Long, totalRecebido: Long, totalReceber: Long,
+        totalVencimentos: Long, totalPendenteVencimentos: Long, parent: LinearLayout = content
+    ) {
+        val maxValor = maxOf(totalVendido, totalRecebido, totalReceber, totalVencimentos, totalPendenteVencimentos, 1L)
 
-        fun barra(label: String, valor: Long): LinearLayout {
+        fun barra(label: String, valor: Long, basePercentual: Long = totalVendido): LinearLayout {
             val wrapper = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(10), dp(5), dp(10), dp(5))
                 background = fundoArredondadoComBorda(corSuperficie, 22f, corBorda)
             }
 
-            val valueLabel = "${FinancialChartPercentage.money(valor)} · ${FinancialChartPercentage.format(valor, totalVendido)}"
+            val valueLabel = "${FinancialChartPercentage.money(valor)} · ${FinancialChartPercentage.format(valor, basePercentual)}"
             wrapper.addView(FinancialChartLabel(this, label, valueLabel, corTexto))
 
             val fundo = LinearLayout(this).apply {
@@ -1616,12 +1729,14 @@ private fun cobrarViaWhatsApp(venda: VendaRelatorio) {
             return wrapper
         }
 
-        content.addView(texto("Gráfico Financeiro", 18f, true).apply {
+        parent.addView(texto("Gráfico Financeiro", 18f, true).apply {
             setPadding(0, dp(12), 0, dp(4))
         })
-        content.addView(barra("Vendido", totalVendido), margemCardResumo())
-        content.addView(barra("Recebido", totalRecebido), margemCardResumo())
-        content.addView(barra("A Receber", totalReceber), margemCardResumo())
+        parent.addView(barra("Vendido", totalVendido), margemCardResumo())
+        parent.addView(barra("Pago acumulado das vendas", totalRecebido), margemCardResumo())
+        parent.addView(barra("Saldo dessas vendas", totalReceber), margemCardResumo())
+        parent.addView(barra("Vencimentos do mês", totalVencimentos, totalVencimentos), margemCardResumo())
+        parent.addView(barra("A receber no mês", totalPendenteVencimentos, totalVencimentos), margemCardResumo())
     }
 
     private fun abrirBackupLocal() {
@@ -1703,6 +1818,12 @@ private fun cobrarViaWhatsApp(venda: VendaRelatorio) {
         } catch (e: Exception) {
             Toast.makeText(this, "Erro ao exportar CSV.", Toast.LENGTH_LONG).show()
         }
+    }
+
+    private fun salvarProjecaoCsvNoUri(uri: Uri, month: String, withBom: Boolean = true) {
+        val snapshot = FinancialProjectionCsvExporter.encode(vendasCache, month, withBom)
+        contentResolver.openOutputStream(uri, "wt")?.use { it.write(snapshot) }
+            ?: error("Não foi possível abrir o destino escolhido.")
     }
 
     private fun gerarPdfCard(venda: VendaRelatorio) {
@@ -1852,13 +1973,16 @@ private fun cobrarViaWhatsApp(venda: VendaRelatorio) {
             else -> "EM ABERTO"
         }
 
-        val totalVendido = lista.sumOf { it.valor_total }
+        val vendasNoMes = mesSelecionado?.let { month -> vendasCache.filter { it.data_venda?.startsWith(month) == true } }
+        val vencimentosNoMes = mesSelecionado?.let { FinancialProjection.due(vendasCache, it) }
+        val totalVendido = vendasNoMes?.sumOf { it.valor_total } ?: lista.sumOf { it.valor_total }
         val totalPago = lista.sumOf { it.total_pago }
         val faltante = lista.sumOf { it.saldo }
         val clientes = lista.mapNotNull { it.nome_cliente }.filter { it.isNotBlank() }.distinct().size
         val vencidas = lista.count { estaVencida(it) }
         val abertas = lista.count { it.saldo > 0L }
         val valorMedio = if (lista.isNotEmpty()) totalVendido / lista.size else 0L
+        val listaDetalhamento = vencimentosNoMes ?: lista
         val tipoRelatorio = when {
             titulo == "Card de venda" -> "CARD DE VENDA"
             mesReferencia() != "Múltiplos meses" -> "RELATÓRIO MENSAL"
@@ -1908,13 +2032,23 @@ private fun cobrarViaWhatsApp(venda: VendaRelatorio) {
         if (mesSelecionado != null) {
             campo("Clientes Em Débito", lista.filter { it.saldo > 0L }.mapNotNull { it.nome_cliente }.distinct().size.toString())
         }
-        campo("Total De Vendas/Cards", lista.size.toString())
+        campo(if (mesSelecionado != null) "Vendas registradas no mês (data da venda)" else "Total de vendas/cards", lista.size.toString())
         campo("Valor Vendido", moeda.format(totalVendido))
-        campo("Valor Recebido", moeda.format(totalPago))
-        campo("Saldo Em Aberto", moeda.format(faltante))
+        campo(if (mesSelecionado != null) "Pago acumulado das vendas do mês" else "Valor pago acumulado", moeda.format(totalPago))
+        campo(if (mesSelecionado != null) "Saldo atual das vendas do mês" else "Saldo em aberto", moeda.format(faltante))
         campo("Valor Médio Por Venda", moeda.format(valorMedio))
         campo("Parcelas/Cards Em Aberto", abertas.toString())
         campo("Vendas Vencidas", vencidas.toString())
+        if (mesSelecionado != null) {
+            y += 10
+            canvas.drawText("Projeção por vencimento", 40f, y.toFloat(), sectionPaint)
+            y += 18
+            campo("Parcelas detalhadas por vencimento", vencimentosNoMes.orEmpty().size.toString())
+            campo("Vendas realizadas no mês (data da venda)", moeda.format(totalVendido))
+            campo("Parcelas com vencimento no mês", moeda.format(vencimentosNoMes.orEmpty().sumOf { it.valor_total }))
+            campo("A receber no mês", moeda.format(vencimentosNoMes.orEmpty().sumOf { it.saldo.coerceAtLeast(0L) }))
+            campo("Pagamentos registrados no mês", moeda.format(FinancialProjection.receivedByPaymentDate(vendasCache, mesSelecionado)))
+        }
         y += 10
         canvas.drawLine(40f, y.toFloat(), 555f, y.toFloat(), linePaint)
         y += 22
@@ -1922,7 +2056,7 @@ private fun cobrarViaWhatsApp(venda: VendaRelatorio) {
         canvas.drawText("Detalhamento", 40f, y.toFloat(), sectionPaint)
         y += 22
 
-        lista.sortedBy { it.data_vencimento ?: "" }.forEachIndexed { index, venda ->
+        listaDetalhamento.sortedBy { it.data_vencimento ?: "" }.forEachIndexed { index, venda ->
             garantirEspaco(168)
             canvas.drawText("Registro ${index + 1}", 40f, y.toFloat(), sectionPaint)
             y += 18
@@ -2067,7 +2201,7 @@ private fun cobrarViaWhatsApp(venda: VendaRelatorio) {
             layout.addView(texto("Fotos do produto (opcional):", 14f, true))
             layout.addView(criarBotoesFoto(), LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ))
+            ).apply { topMargin = dp(12) })
             listaFotosRascunho = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             layout.addView(listaFotosRascunho)
         }
@@ -2603,6 +2737,15 @@ private fun criarCanalNotificacoes() {
     private fun adicionarCardResumo(
         titulo: String, valor: String, acao: (() -> Unit)? = null
     ) {
+        content.addView(criarCardResumo(titulo, valor, acao = acao), margemCardResumo())
+    }
+
+    private fun criarCardResumo(
+        titulo: String,
+        valor: String,
+        descricao: String? = null,
+        acao: (() -> Unit)? = null
+    ): LinearLayout {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(12), dp(16), dp(12))
@@ -2610,12 +2753,15 @@ private fun criarCanalNotificacoes() {
         }
         card.addView(texto(titulo, 13f, false).apply { setTextColor(corTextoSecundario) })
         card.addView(texto(valor, if (resources.displayMetrics.widthPixels < 900) 18f else 21f, true))
+        if (!descricao.isNullOrBlank()) {
+            card.addView(texto(descricao, 12f, false).apply { setTextColor(corTextoSecundario) })
+        }
         if (acao != null) {
             card.isClickable = true
             card.isFocusable = true
             card.setOnClickListener { acao() }
         }
-        content.addView(card, margemCardResumo())
+        return card
     }
 
     private fun margemCardResumo(): LinearLayout.LayoutParams =

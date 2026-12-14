@@ -33,3 +33,7 @@ Este checklist orienta correções pontuais após a disponibilização de uma ve
 - [ ] Metadados, assinatura de upload e hash conferidos.
 - [ ] Notas correspondem às mudanças reais; sem alegar publicação antes da evidência da Play Console.
 - [ ] Evidências e pendências registradas em documentação e `docs/HISTORICO_TESTES.md`.
+
+## Registro de correção visual — Fase 04 V2 (04/12/2026)
+
+Relato: os botões de foto estavam próximos do rótulo na janela Nova Venda. A correção foi limitada a 12 dp de margem superior no grupo de botões; callbacks, aparência, regras, armazenamento e metadados não mudaram. A edição de venda não exibe controles de foto. Os testes unitários e build/lint passaram e AndroidTest foi compilado, mas não executado por falta de dispositivo ADB; inspeção visual com teclado e teste manual dos botões continuam pendentes. Ver [relatório da Fase 04](FASE04_ESPACAMENTO_FOTOS_NOVA_VENDA.md). APK gerado é Debug de pacote paralelo `.v2preview`, sem instalação ou publicação.

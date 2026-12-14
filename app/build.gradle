@@ -42,8 +42,8 @@ android {
     }
     buildTypes {
         debug {
-            // Isola builds e testes do pacote V14 instalado pela Play.
-            applicationIdSuffix '.fase16'
+            // Isola builds e testes da prévia do pacote V14 instalado pela Play.
+            applicationIdSuffix '.v2preview'
         }
         release {
             signingConfig signingConfigs.release

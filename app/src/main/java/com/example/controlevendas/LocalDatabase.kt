@@ -145,6 +145,16 @@ class LocalDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null,
                      v.data_vencimento, v.valor_total_centavos, v.parcela_atual, v.parcelas, v.id_venda_pai
         """.trimIndent()
 
+        val pagamentosPorVenda = mutableMapOf<String, MutableList<PagamentoRelatorio>>()
+        readableDatabase.rawQuery(
+            "SELECT id_venda, data_pagamento, valor_pago_centavos FROM PAGAMENTOS ORDER BY id_pagamento", null
+        ).use { c ->
+            while (c.moveToNext()) {
+                pagamentosPorVenda.getOrPut(c.getString(0)) { mutableListOf() } +=
+                    PagamentoRelatorio(c.getString(1), c.getLong(2))
+            }
+        }
+
         val result = mutableListOf<VendaRelatorio>()
         readableDatabase.rawQuery(sql, null).use { c ->
             while (c.moveToNext()) {
@@ -164,7 +174,8 @@ class LocalDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null,
                     saldo = valor - pago,
                     parcela_atual = c.getInt(c.getColumnIndexOrThrow("parcela_atual")),
                     parcelas = c.getInt(c.getColumnIndexOrThrow("parcelas")),
-                    id_venda_pai = c.getString(c.getColumnIndexOrThrow("id_venda_pai"))
+                    id_venda_pai = c.getString(c.getColumnIndexOrThrow("id_venda_pai")),
+                    pagamentos = pagamentosPorVenda[idTexto].orEmpty()
                 )
             }
         }

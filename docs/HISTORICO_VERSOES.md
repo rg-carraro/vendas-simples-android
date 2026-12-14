@@ -157,3 +157,19 @@ Fonte principal: [RELEASE_V11](RELEASE_V11.md) e [HISTORICO_TESTES](HISTORICO_TE
 - **Mudanças:** botões Galeria/Câmera lado a lado, texto adaptável e sem ícones decorativos solicitados nos controles de foto e filtros. Callbacks, critérios dos filtros, navegação e fluxo comercial preservados.
 - **Validação:** unitários Debug/Release 46/46; AndroidTest compilado; lint sem erros; assembleDebug. No Galaxy S22 SM-S906E/Android16: backup sintético 38/38, persistência 1/1 e UI 20/20. O proprietário informa aprovação visual em claro/escuro. Câmera/galeria reais e Billing oficial não exercitados.
 - **Versão/distribuição:** `versionCode 14` / `versionName 1.0.14`, sem AAB ou publicação. APK Debug consolidado e seu hash constam no [relatório Fase 17D](FASE17D_MASTER_CONSOLIDADA.md); a assinatura é de debug.
+
+### Fase 04 V2 — espaçamento dos controles de foto (04/12/2026; sem nova versão)
+
+Na branch local `feature/v2.0-integracao`, a seção de fotos do diálogo Nova Venda recebeu margem superior de 12 dp antes dos botões Galeria/Câmera. O diálogo de edição não contém essa seção. Os metadados permaneceram `14 / 1.0.14`; APK isolado Debug `.v2preview`, sem instalação/publicação. Resultados, hash e limitações estão em [relatório Fase 04](FASE04_ESPACAMENTO_FOTOS_NOVA_VENDA.md).
+
+### Fase 04 V2 — navegação e projeção financeira (07/12/2026; sem nova versão)
+
+Na mesma branch, Clientes volta ao Menu Principal e o Histórico volta a Clientes. Os seletores financeiros incluem 24 meses futuros e vencimentos posteriores já gravados; a seleção persiste localmente. Indicadores, gráfico e PDF separam venda por `data_venda`, parcela por `data_vencimento` e pagamento por `data_pagamento`. Sem alteração de schema, Billing ou Release 14/1.0.14. Testes unitários/build/lint passaram e APK Debug `.v2preview` foi validado; instrumentação runtime, instalação e homologação permanecem pendentes por ausência de dispositivo conectado. Hash e detalhes em [relatório Fase 04](FASE04_NAVEGACAO_PROJECAO_FINANCEIRA_V2.md).
+
+### Fase 06 V2 — exportação CSV da projeção financeira (07/12/2026; sem nova versão)
+
+Adicionada ação no Financeiro para exportar retrato das parcelas vencendo no mês selecionado, com valor, pagamentos acumulados por parcela, saldo mínimo zero e status. Usa UTF-8/BOM, `;`, CRLF, local SAF e aviso de que vencimento não garante recebimento. CSV por data de venda, relatórios PDF, banco, Billing e metadados 14/1.0.14 preservados. Seis alvos Gradle passaram; APK Debug `.v2preview` validado. ADB vazio; seletor SAF, Excel real e modos claro/escuro ainda precisam homologação. Ver [relatório Fase 06](FASE06_EXPORTACAO_PROJECAO_CSV_V2.md).
+
+### Fase 07A V2 — dashboard financeiro simplificado (08/12/2026; sem nova versão)
+
+Tentativa Windows inicial parou em `:app:compileDebugKotlin` antes dos testes; callback foi corrigido com referência explícita ao Button. Execução posterior passou os seis alvos, 55/55 testes por variante e lint sem erros. Falso negativo do rótulo no PowerShell foi causado por script UTF-8 sem BOM; correção passou testes de verificador em PS5.1/7. APK Debug `.v2preview` verificado, sem mudança de versionCode/versionName; runtime Galaxy S22 e demais homologações seguem pendentes. Ver [relatório Fase 07A](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md).

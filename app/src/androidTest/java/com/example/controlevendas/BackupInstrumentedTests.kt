@@ -78,6 +78,40 @@ class BackupInstrumentedTests(private val context: Context) {
             }
         }
     }
+
+    fun testSyntheticDueProjectionUsesPersistedInstallmentDates() {
+        database.novaVenda(
+            NovaVendaRequest("Cliente sintético A", "Venda exemplo fase 04", "2026-12-07", 90_000L, 3),
+            emptyList()
+        )
+        database.novaVenda(
+            NovaVendaRequest("Cliente sintético B", "Venda independente", "2026-12-07", 30_000L, 1),
+            emptyList()
+        )
+        val initial = database.getRelatorio()
+        check(initial.size == 4)
+        val installments = initial.filter { it.nome_cliente == "Cliente sintético A" }
+        check(installments.size == 3 && installments.sumOf { it.valor_total } == 90_000L)
+        installments.forEach { row ->
+            val actualDueMonth = requireNotNull(row.data_vencimento).take(7)
+            check(FinancialProjection.due(initial, actualDueMonth).count { it.id_venda == row.id_venda } == 1)
+        }
+        val installment = installments.single { it.parcela_atual == 1 }
+        val dueMonth = requireNotNull(installment.data_vencimento).take(7)
+        check(FinancialProjection.due(initial, dueMonth).any { it.id_venda == installment.id_venda })
+
+        database.novoPagamento(NovoPagamentoRequest(installment.id_venda.toLong().toString(), "2026-12-08", 10_000L))
+        val afterPartial = database.getRelatorio().single { it.id_venda == installment.id_venda }
+        check(afterPartial.valor_total == 30_000L && afterPartial.total_pago == 10_000L && afterPartial.saldo == 20_000L)
+
+        val second = initial.single { it.nome_cliente == "Cliente sintético A" && it.parcela_atual == 2 }
+        database.novoPagamento(NovoPagamentoRequest(second.id_venda.toLong().toString(), "2026-12-08", 30_000L))
+        val current = database.getRelatorio()
+        val monthRows = FinancialProjection.due(current, dueMonth)
+        check(monthRows.distinctBy { it.id_venda }.size == monthRows.size)
+        check(FinancialProjection.outstanding(current, dueMonth) == monthRows.sumOf { it.saldo.coerceAtLeast(0L) })
+        check(FinancialProjection.receivedByPaymentDate(current, "2026-12") == 40_000L)
+    }
     fun testRestoreNewInstallationAndAccents() {
         seed(); create()
         close(); context.deleteDatabase(LocalDatabase.DB_NAME)

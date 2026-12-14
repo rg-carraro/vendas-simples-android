@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Rect
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import android.graphics.drawable.GradientDrawable
@@ -503,6 +504,85 @@ class FinalUiInstrumentedTests(private val instrumentation: Instrumentation) {
         }
     }
 
+    fun testMainMenuCardOrderAndDestinations() {
+        lateinit var repository: BillingEntitlementRepository
+        var previousBillingState = EntitlementState.UNKNOWN
+        fun cards(): List<LinearLayout> {
+            val content = field("content").get(activity) as LinearLayout
+            return (0 until content.childCount).flatMap { rowIndex ->
+                val row = content.getChildAt(rowIndex) as LinearLayout
+                (0 until row.childCount).map { row.getChildAt(it) as LinearLayout }
+            }
+        }
+        fun label(card: LinearLayout): String = (0 until card.childCount)
+            .mapNotNull { (card.getChildAt(it) as? TextView)?.text?.toString() }
+            .joinToString(" ")
+
+        runOnMainSync {
+            repository = field("billingEntitlement").get(activity) as BillingEntitlementRepository
+            previousBillingState = repository.billingState
+            repository.billingState = EntitlementState.FULL_ACCESS
+        }
+        try {
+            runOnMainSync {
+                check(cards().map(::label) == listOf(
+                    "Nova Venda", "Vendas Lista", "Clientes Histórico", "Financeiro Relatórios"
+                ))
+                cards()[0].performClick()
+            }
+            instrumentation.waitForIdleSync()
+            val dialogRoot = requireNotNull(instrumentation.uiAutomation.rootInActiveWindow)
+            check(dialogRoot.findAccessibilityNodeInfosByText("Nova Venda").isNotEmpty())
+            val cancel = dialogRoot.findAccessibilityNodeInfosByText("Cancelar").firstOrNull()
+            runOnMainSync {
+                check(cancel?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK) == true)
+            }
+            instrumentation.waitForIdleSync()
+
+            runOnMainSync {
+                call("abrirMenuPrincipal")
+                cards()[1].performClick()
+                check(field("telaAtual").get(activity) == "vendas")
+
+                call("abrirMenuPrincipal")
+                cards()[2].performClick()
+                check(field("telaAtual").get(activity) == "resumo_clientes")
+
+                call("abrirMenuPrincipal")
+                cards()[3].performClick()
+                check(field("telaAtual").get(activity) == "dashboard")
+            }
+        } finally {
+            runOnMainSync { repository.billingState = previousBillingState }
+        }
+    }
+
+    fun testFinancialDashboardOffersProjectionCsv() = runOnMainSync {
+        field("vendasCache").set(activity, emptyList<VendaRelatorio>())
+        call("abrirDashboardFinanceiro")
+        val content = field("content").get(activity) as LinearLayout
+        check((field("statusText").get(activity) as TextView).text.toString() == "Financeiro")
+        val mainCards = (1..3).map { content.getChildAt(it) as LinearLayout }
+        check((mainCards[0].getChildAt(0) as TextView).text.toString() == "Vendido no mês")
+        check((mainCards[1].getChildAt(0) as TextView).text.toString() == "A receber no mês")
+        check((mainCards[2].getChildAt(0) as TextView).text.toString() == "Total a receber de clientes")
+        mainCards.forEach { card -> check((card.getChildAt(1) as TextView).text.toString() == "R$ 0,00") }
+        val details = content.findViewWithTag<LinearLayout>("financial-dashboard-details")
+        check(details.visibility == View.GONE)
+        content.findViewWithTag<Button>("financial-dashboard-details-toggle").performClick()
+        check(details.visibility == View.VISIBLE)
+        val detailTexts = descendants(details).filterIsInstance<TextView>().map { it.text.toString() }
+        check("Gráfico Financeiro" in detailTexts)
+        check("Pagamentos recebidos no mês" in detailTexts)
+        check("Nenhum pagamento registrado nesta competência." in detailTexts)
+        check("Relatório mensal" in detailTexts)
+        check("Relatório por período" in detailTexts)
+        check("Gerar PDF financeiro" in detailTexts)
+        check("Exportar CSV tradicional" in detailTexts)
+        check("Exportar previsão CSV" in detailTexts)
+        check(field("telaAtual").get(activity) == "dashboard")
+    }
+
     fun testSaleFiltersAndOrdering() = runOnMainSync {
         val sales = listOf(
             VendaRelatorio(1.0, nome_cliente = "João", descricao = "Brinco", data_venda = "2026-10-03", data_vencimento = "2999-01-01", valor_total = 10000, total_pago = 1000, saldo = 9000),
@@ -613,20 +693,87 @@ class FinalUiInstrumentedTests(private val instrumentation: Instrumentation) {
         field("vendasCache").set(activity, listOf(
             VendaRelatorio(1.0, nome_cliente = "João", data_venda = "2026-10-11", valor_total = 10000, total_pago = 5000, saldo = 5000),
             VendaRelatorio(2.0, nome_cliente = "Maria", data_venda = "2026-09-11", valor_total = 3500, total_pago = 500, saldo = 3000)))
-        listOf("2026-10" to listOf("R$ 100,00", "R$ 50,00", "R$ 100,00 · 100,0%", "R$ 50,00 · 50,0%"),
-            "2026-09" to listOf("R$ 35,00", "R$ 5,00", "R$ 30,00", "R$ 5,00 · 14,3%", "R$ 30,00 · 85,7%"),
-            "2026-08" to listOf("R$ 0,00", "R$ 0,00 · 0,0%")).forEach { (month, values) ->
+        listOf("2026-10" to "R$ 100,00", "2026-09" to "R$ 35,00", "2026-08" to "R$ 0,00").forEach { (month, sold) ->
             field("mesDashboardSelecionado").set(activity, month)
             call("abrirDashboardFinanceiro")
-            val texts = descendants(field("content").get(activity) as View).filterIsInstance<TextView>()
-                .map { it.text.toString().replace('\u00A0', ' ') }
-            check(values.all { it in texts })
+            val content = field("content").get(activity) as LinearLayout
+            val cards = (1..3).map { content.getChildAt(it) as LinearLayout }
+            check((cards[0].getChildAt(1) as TextView).text.toString().replace('\u00A0', ' ') == sold)
+            check((cards[1].getChildAt(1) as TextView).text.toString().replace('\u00A0', ' ') == "R$ 0,00")
+            check((cards[2].getChildAt(1) as TextView).text.toString().replace('\u00A0', ' ') == "R$ 80,00")
+            val texts = descendants(content).filterIsInstance<TextView>().map { it.text.toString().replace('\u00A0', ' ') }
             check("$month ▾" in texts)
+            content.findViewWithTag<Button>("financial-dashboard-details-toggle").performClick()
             val chart = descendants(field("content").get(activity) as View).filterIsInstance<FinancialChartLabel>()
-            check(chart.size == 3)
+            check(chart.size == 5)
             if (month == "2026-08") check(chart.all { descendants(it).filterIsInstance<TextView>().any {
                 label -> label.text.toString().replace('\u00A0', ' ') == "R$ 0,00 · 0,0%"
             } })
+        }
+    }
+
+    fun testClientBackReturnsToMenuAndHistoryReturnsToClients() = runOnMainSync {
+        val sale = VendaRelatorio(1.0, nome_cliente = "Cliente Sintético", data_venda = "2026-12-07",
+            data_vencimento = "2027-01-06", valor_total = 30000, total_pago = 10000, saldo = 20000)
+        field("vendasCache").set(activity, listOf(sale))
+        call("abrirResumoClientes")
+        activity.onBackPressedDispatcher.onBackPressed()
+        check((field("statusText").get(activity) as TextView).text.toString() == "Menu Principal")
+
+        call("abrirResumoClientes")
+        MainActivity::class.java.getDeclaredMethod("abrirHistoricoCliente", String::class.java, List::class.java)
+            .apply { isAccessible = true }.invoke(activity, "Cliente Sintético", listOf(sale))
+        activity.onBackPressedDispatcher.onBackPressed()
+        check((field("statusText").get(activity) as TextView).text.toString() == "Relatório Por Cliente")
+        activity.onBackPressedDispatcher.onBackPressed()
+        check((field("statusText").get(activity) as TextView).text.toString() == "Menu Principal")
+    }
+
+    fun testFutureMonthShowsDueAndOutstandingProjection() = runOnMainSync {
+        field("vendasCache").set(activity, listOf(
+            VendaRelatorio(1.0, nome_cliente = "João", data_venda = "2026-12-07", data_vencimento = "2027-01-06",
+                valor_total = 30000, total_pago = 10000, saldo = 20000,
+                pagamentos = listOf(PagamentoRelatorio("2026-12-20", 10000))),
+            VendaRelatorio(2.0, nome_cliente = "Maria", data_venda = "2026-12-07", data_vencimento = "2027-01-06",
+                valor_total = 30000, total_pago = 30000, saldo = 0,
+                pagamentos = listOf(PagamentoRelatorio("2027-01-02", 30000)))
+        ))
+        field("mesDashboardSelecionado").set(activity, "2027-01")
+        call("abrirDashboardFinanceiro")
+        val content = field("content").get(activity) as LinearLayout
+        val cards = (1..3).map { content.getChildAt(it) as LinearLayout }
+        check((cards[0].getChildAt(1) as TextView).text.toString() == "R$ 0,00")
+        check((cards[1].getChildAt(1) as TextView).text.toString() == "R$ 200,00")
+        check((cards[2].getChildAt(1) as TextView).text.toString() == "R$ 200,00")
+        content.findViewWithTag<Button>("financial-dashboard-details-toggle").performClick()
+        val labels = descendants(content).filterIsInstance<TextView>().map { it.text.toString() }
+        check("Projeção por vencimento em 2027-01" in labels)
+        check("Pagamentos registrados por data de recebimento" in labels)
+        check(labels.any { it.contains("Maria") && it.contains("R$ 300,00") })
+        check(labels.none { it.contains("João") && it.contains("R$ 100,00") })
+    }
+
+    fun testSelectedReportMonthRestoresAfterActivityRestart() {
+        val store = FinancialReportPreferences(activity)
+        val oldMonth = store.selectedMonth()
+        try {
+            runOnMainSync {
+                MainActivity::class.java.getDeclaredMethod("selecionarMesFinanceiro", String::class.java)
+                    .apply { isAccessible = true }.invoke(activity, "2030-04")
+                activity.finish()
+            }
+            activity = instrumentation.startActivitySync(Intent(instrumentation.targetContext, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
+            instrumentation.waitForIdleSync()
+            runOnMainSync {
+                call("abrirDashboardFinanceiro")
+                val labels = descendants(field("content").get(activity) as View).filterIsInstance<TextView>().map { it.text.toString() }
+                check("2030-04 ▾" in labels)
+            }
+        } finally {
+            if (oldMonth != null) store.selectMonth(oldMonth)
+            else activity.getSharedPreferences("financial_report", android.content.Context.MODE_PRIVATE)
+                .edit().remove("selected_month").commit()
         }
     }
 
@@ -723,5 +870,45 @@ class FinalUiInstrumentedTests(private val instrumentation: Instrumentation) {
             check((0 until layout.lineCount).all { layout.getEllipsisCount(it) == 0 })
             check(layout.getLineEnd(layout.lineCount - 1) == button.text.length)
         }
+    }
+
+    fun testNewSalePhotoSectionSpacingAndEditForm() {
+        val openSaleDialog = MainActivity::class.java
+            .getDeclaredMethod("abrirDialogVenda", VendaRelatorio::class.java)
+            .apply { isAccessible = true }
+        runOnMainSync { openSaleDialog.invoke(activity, null) }
+        instrumentation.waitForIdleSync()
+
+        val createRoot = requireNotNull(instrumentation.uiAutomation.rootInActiveWindow)
+        val photoLabel = createRoot.findAccessibilityNodeInfosByText("Fotos do produto (opcional):").firstOrNull()
+        val gallery = createRoot.findAccessibilityNodeInfosByText("Galeria").firstOrNull()
+        val camera = createRoot.findAccessibilityNodeInfosByText("Abrir câmera").firstOrNull()
+        check(photoLabel != null && gallery != null && camera != null)
+        val labelBounds = Rect().also(photoLabel!!::getBoundsInScreen)
+        val galleryBounds = Rect().also(gallery!!::getBoundsInScreen)
+        val cameraBounds = Rect().also(camera!!::getBoundsInScreen)
+        val minimumGap = (12 * activity.resources.displayMetrics.density).toInt()
+        check(galleryBounds.top - labelBounds.bottom >= minimumGap)
+        check(galleryBounds.top == cameraBounds.top && galleryBounds.right <= cameraBounds.left)
+
+        val createCancel = createRoot.findAccessibilityNodeInfosByText("Cancelar").firstOrNull()
+        runOnMainSync {
+            check(createCancel?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK) == true)
+        }
+        instrumentation.waitForIdleSync()
+
+        runOnMainSync {
+            openSaleDialog.invoke(activity, VendaRelatorio(1.0, valor_total = 0L, total_pago = 0L, saldo = 0L))
+        }
+        instrumentation.waitForIdleSync()
+        val editRoot = requireNotNull(instrumentation.uiAutomation.rootInActiveWindow)
+        check(editRoot.findAccessibilityNodeInfosByText("Fotos do produto (opcional):").isEmpty())
+        check(editRoot.findAccessibilityNodeInfosByText("Galeria").isEmpty())
+        check(editRoot.findAccessibilityNodeInfosByText("Abrir câmera").isEmpty())
+        val editCancel = editRoot.findAccessibilityNodeInfosByText("Cancelar").firstOrNull()
+        runOnMainSync {
+            check(editCancel?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK) == true)
+        }
+        instrumentation.waitForIdleSync()
     }
 }

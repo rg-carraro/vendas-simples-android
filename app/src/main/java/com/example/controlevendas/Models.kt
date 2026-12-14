@@ -13,8 +13,11 @@ data class VendaRelatorio(
     val saldo: Long,
     val parcela_atual: Int? = null,
     val parcelas: Int? = null,
-    val id_venda_pai: String? = null
+    val id_venda_pai: String? = null,
+    val pagamentos: List<PagamentoRelatorio> = emptyList()
 )
+
+data class PagamentoRelatorio(val data_pagamento: String?, val valor_pago: Long)
 
 data class NovaVendaRequest(
     val nome_cliente: String,
