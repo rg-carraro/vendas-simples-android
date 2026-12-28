@@ -180,3 +180,7 @@ Autorizada e gerada candidata Release AAB `com.vendassimples.app`, versionCode 1
 ## V2.0 — Homologação local das fases 07D/07E (15/12/2026; sem nova versão)
 
 Os logs locais 20261215-102108 registram BUILD SUCCESSFUL nos seis alvos: unitários Debug/Release 64/64 cada, compilação AndroidTest, lint Debug/Release e assembleDebug. APK Debug .v2preview: 7.406.507 bytes, SHA-256 F86963F86D15489FC7C84827BFB9668B39BE5F8023350C368DF2ACCFA076E32C, certificado Debug v2 a02778cc746bdeb375dc9ab85f5157ea506b2ee1764b65296e5771e57942fde4. O proprietário relata atualização sem desinstalação e homologação manual aprovada no Galaxy S22. AndroidTest runtime, upgrade/restore formal V1.0.14 e gate de release não estão cobertos. Nenhuma nova versão oficial foi criada, integrada à master ou publicada.
+
+### V2.0 — versionCode 15 / 2.0.0, teste interno (28/12/2026)
+
+O proprietário relata que o AAB candidato SHA-256 `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A` foi aceito pela Play e disponibilizado em teste interno, e que realizou atualização sobre V1.0.14 instalada em um dispositivo real. Nenhuma promoção à produção foi relatada; faixa e estado atual não foram verificados diretamente. Esta entrada registra o relato da Fase 09, não associa o build a commit e não declara publicação geral. Veja [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md) e o [checklist pré-produção](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md).

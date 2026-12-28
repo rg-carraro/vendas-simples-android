@@ -29,3 +29,7 @@ Use ao preparar ou validar um candidato para teste interno, atualização instal
 GO é específico ao gate e requer evidência rastreável de código/artefato, assinatura, versionCode, execução e integridade dos dados. Mantenha NO-GO se Console/track/versionCode, app-signing certificate, runtime, update real ou Billing necessário não estiver comprovado. Testes sintéticos, build e lint não comprovam upgrade instalado.
 
 Preparar ou validar não autoriza upload, rollout, publicação ou mudança de Console. Exija autorização explícita para cada ação externa; não abra PR nem publique por inferência. Registre o resultado com `vendas-simples-evidencias`.
+
+## Relato manual de atualização
+
+Registre a atualização em um dispositivo como evidência limitada ao procedimento e aos fluxos explicitamente informados. Não invente modelo/API, logs ou quantidade de registros; não generalize para todos os dispositivos. Um relato positivo não substitui Console/assinatura direta, regressão/backup, Billing, Data Safety ou os gates do checklist pré-produção.

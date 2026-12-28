@@ -71,3 +71,7 @@ Pendências de distribuição e atualização:
 **Decisão:** candidata local **gerada e validada para revisão de homologação**. **NO-GO para produção.** Upload para teste interno permanece não executado e bloqueado até confirmação na Console e autorização específica. Próximo passo seguro: o responsável confirma que code 15 está livre e os dados do track; depois autoriza separadamente o upload de teste, obtém APK(s) assinados pela Play e executa a atualização in-place em AVD descartável com dados sintéticos.
 
 Não houve commit, push, merge, tag, publicação, upload, instalação, uso de ADB ou acesso ao Galaxy S22.
+
+## Desdobramento posterior — Fase 09
+
+Depois desta evidência local, o proprietário relatou aceitação do AAB em teste interno e atualização real V1.0.14→V2.0.0 em um dispositivo. Isso não altera retrospectivamente os resultados Fase 08F, não acrescenta AndroidTest runtime e não comprova estado da Console; consulte [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md).

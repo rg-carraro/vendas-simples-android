@@ -1,3 +1,17 @@
+## V2.0 — Fase 09 / pré-produção (28/12/2026)
+
+**Fase 09:** há relato do proprietário de aceitação do AAB 15, disponibilidade no teste interno, atualização in-place V1.0.14→V2.0.0 e conferência manual positiva em um dispositivo real não identificado. Nenhum AndroidTest runtime ou Billing real foi relatado. Veja [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md).
+
+**Próximos gates:**
+
+1. Confirmar diretamente na Console app-signing, upload fingerprint, track interno, estado/código de produção, países e aviso de desofuscação.
+2. Completar AndroidTest runtime e snapshots/migração schema 3→6 com dados sintéticos; validar backup/restauração e saídas CSV/PDF.
+3. Validar FREE 30/31 e todos os estados Billing 9.1.0 em conta/faixa de teste; não inferir compra ou restauração.
+4. Revisar permissões, política, Data Safety, credenciais no artefato, Play Vitals e materiais da loja.
+5. Definir rollout, monitoramento e critérios de interrupção antes de qualquer proposta de produção.
+
+O checklist detalhado está em [Fase 10 — pré-produção](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md). **NO-GO para produção** até fechar bloqueadores com evidência datada. Não gerar novo AAB sem necessidade e não promover a versão por inferência.
+
 ## V2.0 — Fases 07D/07E (status atualizado em 15/12/2026)
 
 - [x] Matriz dos seis alvos Gradle: logs locais confirmam sucesso, com unitários 64/64 em Debug e Release.

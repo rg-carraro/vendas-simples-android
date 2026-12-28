@@ -85,3 +85,7 @@ HEAD-base schema 3 e cadeia local até schema 6 foram inspecionados. Fixture ins
 ## Retomada após auditoria Fase 08D — 15/12/2026
 
 A worktree `.worktrees/v2.0-integracao`, branch `feature/v2.0-integracao`, HEAD `83915109ccfc8d3d5a8b280dfa67ff8bd5302352` foi preservada. A auditoria está em [FASE08D_AUDITORIA_APKS_ASSINATURAS.md](FASE08D_AUDITORIA_APKS_ASSINATURAS.md). Não há APK original da V1.0.14 distribuída comprovado, nem Release V2. O AAB histórico V14 é local e documentado como não enviado; a assinatura observada é a upload key. Próxima ação depende de o proprietário obter APK(s) V14 e fingerprints públicos na Play Console. Sem build, instalação, ADB ou acesso à Console nesta etapa; gate de atualização e produção NO-GO.
+
+## Retomada após Fase 09 — 28/12/2026
+
+O proprietário relata aceitação do AAB V2.0.0/15 em teste interno e atualização manual in-place V1.0.14→V2.0.0 em um dispositivo real não identificado, com dados/funcionalidades listados no relatório preservados e funcionando. Não foram informados modelo/API, logs, capturas, contagens nem hash do APK gerado pela Play. Não houve execução automatizada nesta fase; 64/64 unitários por variante e compile AndroidTest são da Fase 08F; AndroidTest runtime segue pendente. Próxima atividade é fechar, com evidência, os gates bloqueantes do [checklist Fase 10](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md); manter **NO-GO para produção**.

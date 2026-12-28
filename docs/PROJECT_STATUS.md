@@ -1,5 +1,9 @@
 # Estado do projeto
 
+## V2.0 — Fase 09: atualização manual relatada (28/12/2026)
+
+O proprietário relata que a Play aceitou o AAB `15 / 2.0.0`, exibiu um aviso de desofuscação sem erro bloqueante informado, disponibilizou teste interno e permitiu atualização pela Play Store sobre instalação existente V1.0.14. Em um dispositivo Android real de modelo/API não informados, relata abertura e preservação/conferência de dados, clientes, vendas, valores, parcelas, pagamentos, saldos, fotos e históricos. Não houve nova automação nesta fase. Console, APK entregue, modelo/API, logs e capturas não foram verificados independentemente. A candidata permaneceu sem promoção reportada; confirmar estado na Console. **NO-GO para produção**: Billing, assinatura Play, conformidade, backup/restore, runtime instrumentado e gates de rollout seguem pendentes. Consulte [relatório Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md) e [checklist Fase 10](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md).
+
 ## V2.0 — Fase 08F: candidata AAB local (28/12/2026)
 
 Em `feature/v2.0-integracao` / HEAD-base `83915109ccfc8d3d5a8b280dfa67ff8bd5302352`, alterados apenas os metadados para `15 / 2.0.0`; Release permanece `com.vendassimples.app` e Debug `.v2preview`. Wrapper offline: `BUILD SUCCESSFUL`; testes forçados 64/64 por variante, AndroidTest compile passou, lint 0 erros (74/76 avisos), assembleDebug e bundleRelease passaram. AAB homologação local: 5.421.910 bytes, SHA-256 `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A`, bundletool valida package/versão e certificado de upload `CD:90…` confere. Sem AVD/runtime/Console/upload/instalação. Code 15 disponível na Console não confirmado. **NO-GO para upload nesta etapa e produção**. Detalhes em [Fase 08F](FASE08F_CANDIDATA_V2_HOMOLOGACAO.md).

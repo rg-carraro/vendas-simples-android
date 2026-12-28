@@ -101,3 +101,7 @@ Reforçada somente a fixture instrumentada schema 3→6 com snapshot canônico p
 ## 15/12/2026 — Fase 08, Etapa D: auditoria de artefatos e assinatura
 
 Inventário read-only encontrou AAB Release V14 histórico local (documentado como não enviado à Play), APK Debug V14 e APKs Debug `.v2preview`; nenhum APK original distribuído verificável nem Release candidata V2. Certificado app-signing da Play e estado do Play App Signing seguem não comprovados porque a Console não foi acessada. Relatório [Fase 08D](FASE08D_AUDITORIA_APKS_ASSINATURAS.md) registra hashes, metadados, fontes, plano e pendências. Nenhum build, instalação, ADB, alteração funcional ou inspeção de segredos foi realizado.
+
+## 28/12/2026 — Fase 09: homologação manual relatada e checklist pré-produção
+
+Registrado relato do proprietário sobre aceitação do AAB 15 em teste interno e atualização V1.0.14→V2.0.0 sem desinstalação em um dispositivo real, com preservação/conferência manual de dados e fluxos. Nenhuma automação nova foi executada e nenhum AAB foi regenerado. Criados relatórios Fase 09 e checklist Fase 10; gates críticos continuam NO-GO para produção. Console e faixa não verificados independentemente.

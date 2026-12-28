@@ -228,3 +228,7 @@ Foi alterado somente `versionCode 14 → 15` e `versionName 1.0.14 → 2.0.0` em
 O AAB `dist/release/VendasSimples_V2.0.0_VC15_HOMOLOGACAO.aab` mede 5.421.910 bytes, SHA-256 `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A`; bundletool confirma `com.vendassimples.app`, code 15/name 2.0.0, validate exit 0, ZIP 943 entradas sem erro. `jarsigner` passou e o fingerprint público da chave configurada é o upload cert `CD:90…:C6:9E`. A Debug gerada continua package `.v2preview`.
 
 Nenhum AndroidTest runtime, AVD, upload, instalação ou atualização foi executado. A Console não confirmou se code 15 está livre; o aviso de otimização DEX permanece relato do proprietário. Decisão: candidata local validada; **NO-GO para upload nesta etapa** até confirmar code/track e receber autorização operacional. Produção segue **NO-GO**. Detalhes em [relatório Fase 08F](FASE08F_CANDIDATA_V2_HOMOLOGACAO.md).
+
+## Atualização posterior — Fase 09
+
+O proprietário relata atualização manual V1.0.14→V2.0.0 via Play Store sobre instalação existente, em um telefone Android real não identificado. A Fase 08 permanece histórico técnico e não continha esse runtime. Detalhes, classificação e limites do novo relato estão em [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md); produção continua NO-GO.

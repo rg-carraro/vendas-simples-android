@@ -47,3 +47,7 @@ Debug gerado no mesmo build permanece package `com.vendassimples.app.v2preview`,
 ## Auditoria Fase 08D — 15/12/2026
 
 O inventário inclui artefatos históricos V14 de uma worktree separada: APK Debug oficial-package e AAB Release local. O APK é assinado com Android Debug; o AAB usa o certificado de upload registrado no histórico e não prova a assinatura dos APKs distribuídos pela Play. Detalhes, hashes e limites estão em [FASE08D_AUDITORIA_APKS_ASSINATURAS.md](FASE08D_AUDITORIA_APKS_ASSINATURAS.md). Não foi localizado APK original distribuído verificável nem artefato Release V2. Nenhuma entrada do inventário deve ser tratada como candidata de produção.
+
+## Fase 09 — distribuição interna e atualização relatadas (28/12/2026)
+
+O proprietário relata que a Play aceitou o mesmo AAB da Fase 08F e o disponibilizou em teste interno; relata também atualização V1.0.14→V2.0.0 pela Play Store em instalação existente. Não foi fornecido hash do APK/APK set gerado pela Play, nem evidência direta da Console. O AAB local conserva o SHA-256 e metadados já registrados acima; não atribuir a ele a assinatura do APK entregue pela Play. Não houve novo AAB nem promoção a produção relatada. Detalhes e limites em [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md).

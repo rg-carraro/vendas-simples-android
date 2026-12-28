@@ -1,6 +1,6 @@
 # Vendas Simples
 
-**V2.0 — Fase 08F (candidata local, 28/12/2026):** relatório registra AAB `com.vendassimples.app`, versionCode 15 / versionName 2.0.0, 64/64 testes unitários em Debug e Release e lint sem erros. AndroidTest compilou, mas não foi executado em runtime. AAB assinado com upload key não prova assinatura dos APKs Play; Console, atualização in-place, Billing real e publicação seguem pendentes. Evidências são da worktree V2 e não estão associadas a commit por inferência. Consulte [relatório Fase 08F](docs/FASE08F_CANDIDATA_V2_HOMOLOGACAO.md) e [registro de artefatos](docs/ARTIFACT_REGISTRY_V2.md).
+**V2.0 — Fase 09 (28/12/2026):** o proprietário relata aceitação da candidata `15 / 2.0.0` no teste interno da Play, atualização sobre V1.0.14 sem desinstalar e conferência manual positiva em um dispositivo real não identificado. Não houve automação nova; Console e faixa não foram inspecionadas diretamente. Produção segue **NO-GO** até concluir os gates do [checklist Fase 10](docs/FASE10_CHECKLIST_PRE_PRODUCAO_V2.md). Consulte o [relatório Fase 09](docs/FASE09_HOMOLOGACAO_REAL_V2.md) e a [candidata Fase 08F](docs/FASE08F_CANDIDATA_V2_HOMOLOGACAO.md).
 
 Produto Android independente para controle local de vendas, parcelas e recebimentos.
 
@@ -61,7 +61,7 @@ As skills ficam em `.agents/skills/`, com instruções locais versionadas:
 
 ## Próxima etapa
 
-A candidata AAB local da Fase 08F (`15 / 2.0.0`) foi gerada e validada para homologação, sem upload. Confirmar na Play Console a disponibilidade do versionCode 15, o track e os fingerprints públicos de app signing/upload. Após autorização operacional separada, obter APK(s) gerados pela Play e validar atualização in-place num AVD descartável com dados sintéticos; validar Billing real em gate próprio. Produção segue **NO-GO**. Consulte [próximos passos V2](docs/NEXT_STEPS.md), [Fase 08F](docs/FASE08F_CANDIDATA_V2_HOMOLOGACAO.md) e [pendências atuais](docs/PENDENCIAS_ATUAIS.md).
+Fechar os gates de pré-produção definidos em [Fase 10](docs/FASE10_CHECKLIST_PRE_PRODUCAO_V2.md). A atualização V1.0.14→V2.0.0 foi relatada como bem-sucedida em um dispositivo real; isso não autoriza promoção nem substitui validação automatizada, Billing, Console e revisão de conformidade. A decisão permanece **NO-GO para produção**.
 
 ## Marco V10 beta da Store
 

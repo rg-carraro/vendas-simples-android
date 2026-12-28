@@ -51,3 +51,9 @@ Os três artefatos fornecidos pelo proprietário foram encontrados e inspecionad
 ### V2.0 — candidata AAB Fase 08F (28/12/2026)
 
 AAB Release local `15 / 2.0.0` gerado; package Release oficial, Debug continua `.v2preview`, chave local confere com upload certificate. Testes unitários 64/64 Debug e Release, AndroidTest compile e lint (0 erros) passaram; nenhum teste runtime. Artefato e hash em `FASE08F_CANDIDATA_V2_HOMOLOGACAO.md`. Upload **NO-GO nesta etapa**: versionCode livre e track interno ainda não confirmados diretamente, e o pedido não autoriza upload. Após essa confirmação/autorização, obter APKs assinados pela Play para homologar update em AVD descartável. Produção continua NO-GO.
+
+## V2.0 — Fase 09 e pré-produção — 28/12/2026
+
+**Relato do proprietário:** teste interno Play aceitou o AAB 15; uma instalação V1.0.14 foi atualizada sem desinstalação num telefone real, e foram conferidos dados, clientes, vendas, valores, parcelas, pagamentos, saldos, fotos e históricos. Modelo/API, logs/capturas e estado direto da Console não estão disponíveis nesta evidência. Nenhum teste automatizado foi executado na Fase 09.
+
+**Bloqueadores para produção:** confirmação direta de track/production e Play App Signing; validação do APK efetivamente entregue; runtime instrumentado e regressão/migração/backup; Billing 9.1.0, FREE 30/31 e restauração/acknowledge; política/Data Safety; permissões e aviso de desofuscação; critérios de rollout e acompanhamento. A matriz completa está em [Fase 10](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md). Decisão: **NO-GO**.
