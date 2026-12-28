@@ -21,3 +21,7 @@ Consulte também docs/HISTORICO_TESTES.md para identificar a cobertura históric
 ## Evidência e manutenção
 
 Use `docs/HISTORICO_TESTES.md` e `docs/PENDENCIAS_ATUAIS.md` como estado de referência, depois confirme o commit atual. Dados de teste devem ser sintéticos; registre versão, ambiente, API, passos e evidência. Marque `PASSOU`, `FALHOU` ou `NÃO EXECUTADO`; compilação de AndroidTest não é runtime e restore não é atualização pela Play. Siga `docs/MANUTENCAO_POS_LANCAMENTO.md` para priorizar por impacto.
+
+## Migração V2 e rastreabilidade
+
+Para mudanças de schema e preservação V1→V2, siga `../vendas-simples-migracao-v2/SKILL.md`; para registrar resultados por ambiente, use `../vendas-simples-evidencias/SKILL.md`.

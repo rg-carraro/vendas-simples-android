@@ -1,3 +1,34 @@
+## V2.0 — Fases 07D/07E (status atualizado em 15/12/2026)
+
+- [x] Matriz dos seis alvos Gradle: logs locais confirmam sucesso, com unitários 64/64 em Debug e Release.
+- [x] APK Debug atual conferido em package, versão, assinatura, tamanho e SHA-256; detalhes em ARTIFACT_REGISTRY_V2.md.
+- [x] Homologação manual 07D/07E no Galaxy S22 relatada pelo proprietário, inclusive atualização sem desinstalação e 13 fluxos aprovados.
+- [ ] Executar AndroidTests em runtime; compilação AndroidTest concluída não equivale à sua execução.
+- [ ] Validar migração/restauração compatível com V1.0.14, incluindo dados, fotos, pagamentos, backups, relatórios e exportações.
+- [ ] Manter a assinatura Debug `.v2preview` estável e conferir package/certificado antes de qualquer atualização futura.
+- [ ] Não fazer commit, push, merge, tag ou publicação sem instrução/autorização específica posterior.
+
+### Revalidação do gate de compatibilidade — 15/12/2026
+
+1. Rodar a matriz dos seis alvos no diff atual com Gradle 8.11.1 e AGP 8.9.1 acessíveis, incluindo o novo teste sintético schema 3→6.
+2. Executar a suíte AndroidTest em AVD descartável. Não usar o Galaxy S22 com dados existentes: o runner UI abre o target app e altera preferências temporariamente.
+3. Validar backup legado e comparar relatórios/exportações com fixture sintética V1.0.14; conferir IDs, parcelas, pagamentos, fotos e origem inalterada.
+4. Resolver/documentar o risco de relações do schema 6 sem constraints SQLite `FOREIGN KEY`.
+5. Manter NO-GO até evidência dos itens acima; Billing/Play real e atualização oficial in-place são validações separadas.
+
+Registro desta tentativa: [Gate V1.0.14 → V2.0](GATE_COMPATIBILIDADE_V1.0.14_V2.md).
+
+## Fase 07E — pendências registradas em 14/12/2026 (históricas; status reavaliado abaixo)
+
+- [ ] Para crash de Nova Venda, causa foi confirmada por stack trace fornecido: `EmptyList.clear` no `SuggestionArrayAdapter`. Executar os AndroidTests novos em Windows com cache Gradle acessível, produzir APK atualizado e repetir a homologação no Galaxy S22 antes de declarar corrigido.
+- [ ] Validar o menu Clientes: relatório somente com vendas, Cadastro de Clientes com todos os registros, pesquisas, edição sem mudar histórico, associação por ID na Nova Venda e retorno pela seta/Voltar Android.
+
+1. Executar `scripts/validar-fase07d.ps1` em Windows com JDK/cache Gradle acessíveis; a tentativa desta sessão foi bloqueada por acesso negado a `gradle-8.11.1-bin.zip.lck`.
+2. Corrigir qualquer falha de build/teste e executar matriz completa Debug/Release, AndroidTest compile, lint e APK Debug novo; conferir manifesto, SHA-256 e assinatura antes de instalar.
+3. Completar teste UI de autocomplete/quantidade; executar fixtures de backup schema 3/4/5 e validar migração a partir de cópia sintética identificada como V1.0.14/schema3.
+4. Homologar no Galaxy S22 com fixture sintética: busca/ID, seleção livre, quantidade, desconto, fotos históricas, parcelas e pagamentos. Preservar app/dados instalados.
+5. Revisar impactos de exportação e edição de compra parcelada; os itens são somente leitura no editor de parcela e estrutura dos CSVs permanece inalterada.
+6. Manter assinatura Debug `.v2preview` estável; comparar package/certificado com instalação alvo antes de atualizar. Nenhum commit, push ou tag foi feito.
 ## Fase 07B — checklist prático Galaxy S22
 
 **Data de preparação:** 08/12/2026. **Versão-alvo:** APK Debug V2 Preview; confirmar package `com.vendassimples.app.v2preview`. Use exclusivamente clientes, vendas, fotos e arquivos sintéticos. Não usar nem limpar dados de `com.vendassimples.app` ou AleJoias.
@@ -36,6 +67,31 @@ Compra/restauração real de `FULL_ACCESS`, preço do `ProductDetails`, estados 
 **Reconciliação:** os 19 cenários do proprietário foram relatados como aprovados, sem falhas ou pendências naquele roteiro manual. Os itens 6, 7, 14, 16 e 17 do roteiro de 18 itens não têm correspondência direta e permanecem não executados; o item 12 tem correspondência parcial. Isso não contradiz o resultado 19/19, pois os dois conjuntos de cenários são distintos. AndroidTest runtime, backup/restauração destrutivos, limite FREE 30/31, upgrade oficial e Billing real continuam pendentes.
 
 # Próximas ações
+
+## Fase 08 — Etapa F, 28/12/2026
+
+Candidata AAB local `15 / 2.0.0` gerada e validada. Antes do upload de teste interno:
+
+1. Confirmar diretamente na Play Console que versionCode 15 está livre, qual é o maior code e os dados/estado da faixa interna; registrar data e evidência.
+2. Obter autorização operacional explícita antes de qualquer upload. O AAB atual usa a upload key; não instala diretamente como APK Play.
+3. Depois de upload autorizado para teste interno, obter os APK(s) gerados/assinados pela Play e só então planejar AVD descartável para update V14→V2 sem desinstalação/limpeza.
+4. Executar migração, dados sintéticos, fotos, pagamentos, relatórios/exportações, backup/restauração e Billing conforme gates específicos. Manter produção **NO-GO** até homologação integral.
+
+## Fase 08 — Etapa E, 28/12/2026
+
+Os artefatos V14 foram encontrados; hashes de `14.apk`/`14.aab` conferem, APK completo passou integridade e validação estática de assinatura.
+
+1. Confirmar na Play Console, com evidência datada, Play App Signing, fingerprints de app-signing e upload, e maior versionCode. O APK disponível usa `89:43…`; não tem linhagem válida.
+2. Identificar/preparar em etapa autorizada candidata para `com.vendassimples.app`, code maior que 14 e assinatura idêntica ou linhagem com `INSTALLED_DATA`. Não usar o APK arquivado como baseline nem preview `.v2preview`.
+3. Depois de autorização específica, usar AVD descartável, baseline sintético, atualização sem uninstall/clear e comparação de dados/schema/fotos/pagamentos/saídas/backup. Billing/Play é gate separado.
+4. Manter **NO-GO** até cada gate ter evidência aprovada. Esta etapa não executou instalação ou atualização.
+
+## V2.0 — Fase 07D, foto do catálogo
+
+1. Executar a matriz 07D no Windows com o cache Gradle acessível; confirmar unitários Debug/Release, compile AndroidTest, lint Debug/Release e assembleDebug.
+2. Validar APK Debug, assinatura/package/hash conforme script 07D, sem instalar automaticamente.
+3. Homologar no Galaxy S22 Galeria/câmera, adicionar/substituir/remover, persistência após reinício, miniatura, botões Editar/Arquivar, migração e backup/restore com dados sintéticos.
+4. Não iniciar sugestões na Nova Venda (Fase 07E) antes de fechar as decisões restantes da arquitetura 07C.
 
 ## V2.0 — após arquitetura 07C
 
@@ -78,3 +134,47 @@ A migração histórica é declarada concluída e homologada pelo proprietário;
 ## Próxima validação da Fase 04 V2
 
 Com dispositivo/emulador autorizado conectado, conferir (a) layout de Nova Venda, teclado, Galeria, câmera, Cancelar e Salvar ([espaçamento das fotos](FASE04_ESPACAMENTO_FOTOS_NOVA_VENDA.md)); (b) retorno Menu → Clientes → Menu e Menu → Clientes → Histórico → Clientes → Menu; (c) meses futuros, valores por vencimento, pagamento parcial/quitado e retomada da seleção após reiniciar. Usar dados sintéticos e confirmar o estado do pacote `.v2preview` antes da instalação. O ADB não listou dispositivo em 07/12/2026; não houve instalação. O proprietário relatou aprovação de parte desses fluxos e valores na Fase 05; ver [relatório](FASE05_REGRESSAO_PRE_RELEASE_V2.md). O restante segue pendente. Consulte também o [relatório de navegação e projeção](FASE04_NAVEGACAO_PROJECAO_FINANCEIRA_V2.md).
+
+## Fase 07E — Nova Venda: revisão de interface e cálculo (14/12/2026)
+
+1. Executar unitários Debug/Release, compilação AndroidTest, lint Debug/Release e `assembleDebug` pelo script Windows autorizado. A tentativa local foi bloqueada por `AccessDeniedException` em `gradle-8.11.1-bin.zip.lck`.
+2. Conferir o AndroidTest `testQuantityControlsFitNarrowRowsAndKeepActionsAccessible`, a abertura/cancelamento da tela e o caso unitário dos subtotais R$ 99,00; corrigir qualquer falha antes de gerar artefato.
+3. Após build atual, verificar assinatura/package e homologar no Galaxy S22: controles de quantidade, produtos repetidos/diferentes, desconto inválido, parcelas, venda livre manual e restauração do valor manual ao remover os itens.
+4. Manter pendentes a validação da migração/restauração realista V1.0.14 e a aprovação final 07E. Não fazer commit/push/tag nem instalar sem autorização já prevista no pedido.
+
+## Fase 07E — desconto percentual e UI de clientes (14/12/2026)
+
+1. Executar testes unitários Debug/Release, compilação AndroidTest, lint Debug/Release e assembleDebug no código atual; o relato do proprietário de que a rodada anterior passou não substitui estes checks.
+2. Validar arredondamento HALF_UP, conversão R$↔%, 0/100%, invalidez e valor persistido em centavos; conferir que o modo percentual não aparece nem muda descontos em vendas históricas.
+3. Homologar no APK recém-gerado lixeira azul, quantidade/remover, Cadastro de Clientes com/sem celular, pesquisa e edição mantendo ID; confirmar rota de relatório financeiro.
+4. Usar Galaxy S22 com atualização compatível e dados sintéticos, sem limpar/uninstalar ou sobrescrever dados. Sem commit/push/tag/publicação até nova instrução.
+
+- Reexecutar `:app:testDebugUnitTest --tests com.example.controlevendas.ProductCatalogRulesTest` depois de restabelecer distribuição/cache Gradle utilizável: o Wrapper falha no `.zip.lck`; Gradle direto isolado não tem AGP offline; cache do usuário não inicializa `native-platform.dll`. A correção de formatação e novos testes de frações de centavo/múltiplos produtos aguardam execução.
+## Próximo passo após a homologação 07D/07E (15/12/2026)
+
+Este registro atualiza e supersede as pendências 07D/07E anteriores datadas de 14/12. A implementação e a matriz dos seis alvos estão concluídas na worktree local; o proprietário relata homologação manual dos fluxos listados em FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md. Isso não cria uma versão oficial nem autoriza release.
+
+**Próxima atividade recomendada — fechamento de compatibilidade V1.0.14→V2.0 e gate pré-release.** Não há numeração posterior confirmada no roadmap; não atribuir um novo número de fase por inferência.
+
+Escopo e critérios de aceite propostos com base nas pendências 07E já registradas:
+
+1. Executar AndroidTests em runtime num ambiente controlado e registrar aparelho/API, relatório e falhas; compilação instrumentada não satisfaz este critério.
+2. Atualizar uma cópia/fixture documentada da V1.0.14 até schema 6. Comparar contagens, IDs e totais de clientes, vendas, parcelas e pagamentos; confirmar fotos/configurações e leituras de histórico sem reescrita.
+3. Restaurar cópias de backup legadas suportadas, verificar dados/fotos e metadados, e confirmar que o arquivo de origem permanece intacto e que a licença não é transportada pelo backup.
+4. Conferir relatórios, CSV, PDF, pagamentos parciais e fotos depois da migração; validar que itens múltiplos permanecem uma venda lógica para o limite FREE.
+5. Para eventual artefato seguinte, conferir previamente package e certificado Debug da instalação-alvo; não desinstalar nem limpar dados como método de atualização.
+6. Fechar pendências de Billing/Play em fluxo separado e com pacote oficial/testes Play apropriados antes de qualquer decisão de produção.
+
+### Preparação de AndroidTest e integridade (15/12/2026)
+
+O SDK contém `adb`, `emulator.exe`, imagem API 35 e, na rechecagem da Fase 08, `avdmanager`/`sdkmanager`; não há AVD registrado. O ADB falhou anteriormente antes de enumerar dispositivos. Usar o [runbook de AndroidTest isolado](ANDROIDTEST_ISOLAMENTO_INTEGRIDADE_V2.md), filtrar somente métodos seguros de `BackupInstrumentedTests` e não usar `final-ui`, Galaxy S22 ou package oficial. Inspeção de schema 6 não identificou FK nativa; recomendação atual é preservar schema 6 e demonstrar invariantes em transações/validador, planejando schema 7 separadamente se necessário. NO-GO até execução e gates pós-migração.
+
+### Fase 08 — Etapa B preparada; aguarda execução/gates (15/12/2026)
+
+Etapa B autorizada e preparada: fixture schema 3→6 com comparação integral pré/pós e scripts de pré-checagem, testes isolados allowlisted e comparação de snapshots. Parser dos scripts passou no PowerShell 5.1/7 e comparator passou casos sintéticos. A compilação AndroidTest foi bloqueada antes de Gradle pelo lock em `<GRADLE_USER_HOME>`; nenhum AndroidTest runtime/instalação ocorreu. Para a atualização real, obter o APK/APK set original V1.0.14 com certificado comparável ao app signing da Play e candidata V2 para o mesmo package, versionCode >14 e certificado compatível. Os APKs locais atuais são previews `.v2preview` code14. Confirmar AVD descartável/serial. A obtenção de APK V2 assinado pela Play pode exigir distribuição interna, que precisa de autorização externa separada. Etapa C aguarda autorização própria; NO-GO.
+
+Usar exclusivamente fixtures sintéticas ou cópias protegidas fora do repositório; nenhum banco comercial ou fotografia real deve ser incorporado ao Git. A homologação manual de 15/12 permanece atribuída ao proprietário. Não fazer commit/push/tag/publicação sem nova instrução.
+
+### Fase 08 — Etapa D concluída; atualização real continua bloqueada (15/12/2026)
+
+A auditoria local encontrou AAB V14 histórico não enviado à Play e APKs Debug, mas não encontrou APK original distribuído verificável nem Release candidata V2. Obter manualmente na Play Console o APK universal/device APK da V14, fingerprints públicos de app signing e upload, e versionCode máximo; confirmar se Play App Signing está ativo. Depois, criar AVD descartável e só então preparar, com autorização separada, distribuição interna e upgrade in-place. Seguir [relatório Fase 08D](FASE08D_AUDITORIA_APKS_ASSINATURAS.md). Manter NO-GO; não usar Debug ou AAB local como prova de atualização.

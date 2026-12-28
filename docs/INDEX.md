@@ -20,6 +20,14 @@ Este índice reúne a documentação de produto, arquitetura, validação e hist
 - [Base reutilizável para novos aplicativos](BASE_REUTILIZAVEL_NOVOS_APPS.md) — padrões classificados e limites de reaproveitamento.
 - [Relatório da Fase 8A](FASE8A_HISTORICO_INTEGRAL_V0_V12.md) — escopo, auditoria e conclusão desta consolidação.
 
+- [Fase 07D — cadastro de produtos e clientes](FASE07D_CADASTRO_PRODUTOS_CLIENTES_V2.md) — schema 4, migração/backup, implementação local e estado da validação.
+- [Fase 07E — requisitos para Nova Venda](FASE07E_REQUISITOS_NOVA_VENDA_V2.md) — critérios e compatibilidade.
+- [Fase 07E — implementação Nova Venda](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md) — código/schema preparados, cobertura e bloqueio de validação.
+- [Gate de compatibilidade V1.0.14 → V2.0](GATE_COMPATIBILIDADE_V1.0.14_V2.md) — auditoria de migração/backup, evidências, bloqueios e critérios de liberação.
+- [AndroidTest isolado e integridade referencial V2.0](ANDROIDTEST_ISOLAMENTO_INTEGRIDADE_V2.md) — side effects dos runners, fixture schema 3, análise das relações schema 6, lacunas e runbook PowerShell para AVD descartável.
+- [Fase 08 — homologação de atualização V1.0.14 → V2.0](FASE08_HOMOLOGACAO_ATUALIZACAO_V1.0.14_V2.md) — fixtures e scripts preparados; artefatos V14 inspecionados em 28/12/2026; atualização in-place ainda pendente.
+- [Fase 08D — auditoria de APKs e assinaturas](FASE08D_AUDITORIA_APKS_ASSINATURAS.md) — hashes, certificados, esquemas e linhagem dos três artefatos fornecidos; candidata V2/AVD e Console ainda pendentes.
+- [Fase 08F — candidata V2.0 para homologação](FASE08F_CANDIDATA_V2_HOMOLOGACAO.md) — AAB `15 / 2.0.0`, assinatura, testes/lint e pendências antes de upload ou atualização real.
 ## Documentos de produto e implementação
 
 - [Checkpoint V2 pre-produtos](CHECKPOINT_V2_PRE_PRODUTOS.md) — escopo, evidências e rollback do marco local.

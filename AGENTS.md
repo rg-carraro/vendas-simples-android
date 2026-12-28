@@ -66,5 +66,12 @@ Leia a skill pertinente quando a tarefa exigir seu fluxo:
 | `.agents/skills/vendas-simples-monetizacao/SKILL.md` | FREE, FULL_ACCESS, Google Play Billing e restauração |
 | `.agents/skills/vendas-simples-seguranca/SKILL.md` | Privacidade, licença, dados locais e migrações |
 | `.agents/skills/vendas-simples-release/SKILL.md` | Release, Play Store e checklist de publicação |
+| `.agents/skills/vendas-simples-migracao-v2/SKILL.md` | Migrações SQLite, integridade, backups e preservação de dados da V2. |
+| `.agents/skills/vendas-simples-homologacao-play/SKILL.md` | Assinatura, AAB/APK, atualização in-place, Billing e gates Google Play. |
+| `.agents/skills/vendas-simples-evidencias/SKILL.md` | Proveniência de builds, testes, artefatos e continuidade de homologação. |
 
 Documente em português. Mantenha instruções reutilizáveis nas skills e regras de produto nos documentos, evitando duplicação.
+
+## Checkpoint documental V2.0 — 28/12/2026
+
+O relatório local Fase 08F registra AAB candidato `15 / 2.0.0`, hash `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A`; o binário não é versionado nesta branch documental. Os resultados pertencem à evidência da worktree `feature/v2.0-integracao`, não devem ser atribuídos a commit sem vínculo de build comprovado. 64/64 unitários por variante e lint sem erros não comprovam AndroidTest runtime, atualização in-place, Billing ou publicação. Veja `docs/FASE08F_CANDIDATA_V2_HOMOLOGACAO.md`.

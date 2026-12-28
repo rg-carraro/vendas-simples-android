@@ -56,3 +56,6 @@ Os padrões são candidatos à adaptação no AleJoias Vendas, preservando marca
 - Antes de alterar uma regressão antiga, leia docs/INDEX.md, docs/HISTORICO_TESTES.md e docs/PROBLEMAS_E_SOLUCOES.md; consulte commits do arquivo e valide o código atual.
 - Registre versão/commit testado, PASSOU/FALHOU/NÃO EXECUTADO e limite da evidência. Unitário, compilação AndroidTest, runtime e Play Console são evidências distintas; não herde aprovação de versão anterior.
 - Ao confirmar causa/solução nova, atualize o relatório da versão e o catálogo de problemas. Use docs/CONTINUIDADE_CODEX.md para novos marcos.
+## Rastreabilidade V2
+
+Para comprovar a proveniência de builds, testes e APKs/AABs, consulte `../vendas-simples-evidencias/SKILL.md`. Para update oficial e certificados Play, consulte `../vendas-simples-homologacao-play/SKILL.md`; não trate testes unitários ou de fixture como atualização instalada.

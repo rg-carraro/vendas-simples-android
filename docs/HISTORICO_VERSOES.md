@@ -173,3 +173,10 @@ Adicionada ação no Financeiro para exportar retrato das parcelas vencendo no m
 ### Fase 07A V2 — dashboard financeiro simplificado (08/12/2026; sem nova versão)
 
 Tentativa Windows inicial parou em `:app:compileDebugKotlin` antes dos testes; callback foi corrigido com referência explícita ao Button. Execução posterior passou os seis alvos, 55/55 testes por variante e lint sem erros. Falso negativo do rótulo no PowerShell foi causado por script UTF-8 sem BOM; correção passou testes de verificador em PS5.1/7. APK Debug `.v2preview` verificado, sem mudança de versionCode/versionName; runtime Galaxy S22 e demais homologações seguem pendentes. Ver [relatório Fase 07A](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md).
+
+### V2.0 — candidata local Fase 08F (28/12/2026; sem publicação)
+
+Autorizada e gerada candidata Release AAB `com.vendassimples.app`, versionCode 15, versionName 2.0.0. SHA-256 `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A`, 5.421.910 bytes; upload cert conferido. Testes unitários 64/64 por variante e lint sem erros; AndroidTest compilado, sem runtime. AAB local de homologação não foi enviado à Play e não prova atualização de APKs assinados pela Play. Estado do code 15/track não confirmado. Ver [Fase 08F](FASE08F_CANDIDATA_V2_HOMOLOGACAO.md).
+## V2.0 — Homologação local das fases 07D/07E (15/12/2026; sem nova versão)
+
+Os logs locais 20261215-102108 registram BUILD SUCCESSFUL nos seis alvos: unitários Debug/Release 64/64 cada, compilação AndroidTest, lint Debug/Release e assembleDebug. APK Debug .v2preview: 7.406.507 bytes, SHA-256 F86963F86D15489FC7C84827BFB9668B39BE5F8023350C368DF2ACCFA076E32C, certificado Debug v2 a02778cc746bdeb375dc9ab85f5157ea506b2ee1764b65296e5771e57942fde4. O proprietário relata atualização sem desinstalação e homologação manual aprovada no Galaxy S22. AndroidTest runtime, upgrade/restore formal V1.0.14 e gate de release não estão cobertos. Nenhuma nova versão oficial foi criada, integrada à master ou publicada.

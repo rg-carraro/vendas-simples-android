@@ -1,6 +1,49 @@
 # Estado do projeto
 
+## V2.0 — Fase 08F: candidata AAB local (28/12/2026)
+
+Em `feature/v2.0-integracao` / HEAD-base `83915109ccfc8d3d5a8b280dfa67ff8bd5302352`, alterados apenas os metadados para `15 / 2.0.0`; Release permanece `com.vendassimples.app` e Debug `.v2preview`. Wrapper offline: `BUILD SUCCESSFUL`; testes forçados 64/64 por variante, AndroidTest compile passou, lint 0 erros (74/76 avisos), assembleDebug e bundleRelease passaram. AAB homologação local: 5.421.910 bytes, SHA-256 `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A`, bundletool valida package/versão e certificado de upload `CD:90…` confere. Sem AVD/runtime/Console/upload/instalação. Code 15 disponível na Console não confirmado. **NO-GO para upload nesta etapa e produção**. Detalhes em [Fase 08F](FASE08F_CANDIDATA_V2_HOMOLOGACAO.md).
+
+## V2.0 — Fase 08, Etapa E: artefatos V14 inspecionados (28/12/2026)
+
+Na worktree `feature/v2.0-integracao` / HEAD-base `83915109ccfc8d3d5a8b280dfa67ff8bd5302352`, os três arquivos fornecidos foram encontrados. `14.apk` e `14.aab` coincidem com os hashes de referência. APK completo: `com.vendassimples.app` 14 / 1.0.14, ZIP legível, v2/v3 válidos, signer `89:43…`, verificação estática API 24/API 35 aprovada. AAB: assinatura JAR válida com certificado de upload `CD:90…`. O APK arquivado tem assinatura válida, mas não é payload integral (inferência estrutural). Nenhum APK contém linhagem válida para `DB:D1…`. Sem build, instalação, ADB, Console ou aparelho. Candidata V2 compatível não existe; atualização real e produção continuam **NO-GO**. Consulte Fase 08, auditoria 08D e registro de artefatos.
+## V2.0 — Fase 08, Etapa D: auditoria de APKs e assinatura (15/12/2026)
+
+Auditoria estática concluída na worktree `feature/v2.0-integracao` / HEAD `83915109ccfc8d3d5a8b280dfa67ff8bd5302352`. Não foi encontrado APK original verificável da V1.0.14 distribuída. Foi localizado AAB Release histórico V14 em outra worktree, mas os registros dizem que não foi enviado à Play; seu certificado é o de upload e não comprova o certificado que assina APKs entregues. Os APKs V2 locais são Debug `.v2preview`, code 14; não há Release candidata V2. Play App Signing, certificado de app signing e maior versionCode publicado não foram confirmados na Console, que não foi acessada. Plano, inventário, limites e instruções manuais em [auditoria Fase 08D](FASE08D_AUDITORIA_APKS_ASSINATURAS.md). Compatibilidade in-place e produção permanecem **NO-GO**. Não houve build, instalação, ADB, alteração funcional ou acesso a segredos.
+
+## V2.0 — Fase 08, Etapa B preparada (15/12/2026)
+
+Autorização limitada a fixtures, testes, scripts e documentação. O AndroidTest schema 3→6 agora compara snapshot exato das colunas legadas antes/depois, incluindo IDs, datas, centavos, vínculos e bytes das fotos. Foram preparados scripts PowerShell para pré-checagem read-only de APK/AVD, execução allowlisted (com chave explícita) de testes sintéticos e comparação de snapshots JSON. Os três parsers passaram no Windows PowerShell 5.1 e 7; o comparador passou igualdade e rejeição de diferença financeira. Compilação AndroidTest tentou iniciar com JBR 21 e `--offline`, mas Wrapper foi bloqueado ao criar lock em `<GRADLE_USER_HOME>`; compilação/runtime não aprovados. Não houve alteração em `app/src/main`, schema, Billing, assinatura ou versões; sem instalação ou acesso ao Galaxy S22. APK oficial V1 e candidata Release V2 continuam ausentes. Gate **NO-GO**. Ver [Fase 08](FASE08_HOMOLOGACAO_ATUALIZACAO_V1.0.14_V2.md).
+
+## V2.0 — Fase 07D, etapa anterior (14/12/2026)
+
+Registro da etapa 07D: foto opcional de produto em BLOB, ações Editar/Arquivar, com cobertura sem resultado executado na época. A tarefa posterior 07E avançou o schema local para 6; consulte o estado atual abaixo. Nenhum APK novo foi criado nesta sessão.
+
 **Atualizado em:** 14/12/2026. **Base V2:** `feature/v2.0-integracao`, checkpoint `d3bb2243d808fce136ae1a1a3f9fc95cad05b111`, publicado em `origin/feature/v2.0-integracao`. Tag anotada `v2.0-checkpoint-pre-produtos` aponta para o mesmo commit (objeto tag `2853ea70dcdc807b91349c69d9ab29ceebe8fce0`). Consulte checkpoint, inventário e relatório da Fase 07C.
+
+## V2.0 — Fase 07E, implementação local (14/12/2026)
+
+Nova Venda agora integra sugestões de clientes por ID, seleção de produtos ativos com quantidade, preço/subtotal em centavos, desconto fixo e snapshots históricos de nome/preço/foto. Schema e backup avançam localmente para 6; migrações criam as tabelas novas sem sintetizar itens antigos. Testes foram acrescentados/atualizados, mas ainda não executados. Wrapper falhou por `JAVA_HOME` ausente; com JBR, cache Gradle negou acesso ao `.zip.lck`. Sem APK novo, matriz aprovada ou homologação 07E. Detalhes: [relatório 07E](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md).
+
+## Ajuste de homologação — menu Clientes (14/12/2026)
+
+O menu foi separado em relatório financeiro por cliente e gerenciamento de cadastros. O relatório exibe apenas clientes com vendas; cadastros sem venda aparecem no gerenciamento. Clientes vinculados continuam identificados por ID, enquanto vendas antigas sem ID são agrupadas pelo nome histórico. Busca/criação/edição ficam na tela de cadastro; edição mantém o ID e não regrava valores das vendas. Schema inalterado. Teste instrumentado atualizado, mas build/suíte não executados por bloqueio já registrado do Wrapper/cache; ver [relatório 07E](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md).
+
+## Incidente relatado — abertura de Nova Venda (14/12/2026)
+
+O proprietário relata crash no Galaxy S22 ao tocar em Nova Venda no APK 07E. Causa não confirmada: sem logcat; ADB não inicializa nesta sessão por falha ao criar `\\.android` (`Permission denied`). Dois cenários AndroidTest em DB sintético cobrem abertura/cancelamento em banco vazio/populado e após migração 5→6, mas ainda não foram executados. Sem alteração de código de produção e sem APK novo. Requer logcat de reprodução e compilação/testes em Windows autorizado antes de declarar corrigido. Detalhes em [relatório 07E](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md).
+
+### Atualização com stack trace do proprietário (14/12/2026)
+
+O logcat fornecido pelo proprietário confirma a causa: `ArrayAdapter.clear()` recebeu `EmptyList` não mutável durante `SuggestionArrayAdapter.publishResults()`. Correção local feita: o adaptador requer entrada mutável e passa cópia mutável independente ao `ArrayAdapter`; publicação verifica a thread principal. Testes foram preparados/ampliados, mas não executados. APK novo e homologação S22 continuam pendentes; não afirmar correção validada até esses passos.
+
+Compilação tentada com JBR 21.0.10; Wrapper negou acesso ao lock da distribuição em `<GRADLE_USER_HOME>` antes do compilador. `git diff --check` sem erros. AndroidTests, APK novo e reteste físico ainda pendentes.
+
+## V2.0 — atualização de homologação 07D e plano 07E (14/12/2026)
+
+O proprietário relata que a prévia 07D exigiu desinstalar a prévia anterior no Galaxy S22, e que a nova instalação iniciou sem os dados locais anteriores. Comparação estática local dos APKs 07A/07D confirmou package igual (`com.vendassimples.app.v2preview`) e certificados Debug diferentes (`413d…`/`a027…`); isso explica provável incompatibilidade de atualização. O hash exato instalado e o estado atual no aparelho não foram verificados. Não executar desinstalação/limpeza nem repetir instalação sem conferir package/certificado e preservar dados.
+
+Requisitos da Fase 07E estão em [FASE07E_REQUISITOS_NOVA_VENDA_V2.md](FASE07E_REQUISITOS_NOVA_VENDA_V2.md); implementação parcial local sem distribuição está descrita no relatório 07E. A validação automatizada 07D/07E e homologação manual ainda faltam; homologação 07D relatada anteriormente não aprova esta alteração.
 
 ## V2.0 — Fase 07B reconciliada (12/12/2026)
 
@@ -65,13 +108,13 @@ Foi implementada a ação “Exportar previsão CSV” no Financeiro, separada d
 
 ## Fase 06B — recuperação e reteste final (07/12/2026)
 
-Na worktree exigida `feature/v2.0-integracao`, HEAD `8def2030eb51bd7e9f6210440058a04c9e3befcc`, o Wrapper 8.11.1 e JBR do Android Studio foram localizados. Sem `JAVA_HOME`, o Wrapper tentou gravar em `C:\.gradle`; o cache padrão de usuário negou lock e processos Gradle ativos mantinham locks do cache. Ao iniciar a distribuição já existente diretamente, `native-platform.dll` não falhou, mas `--offline --rerun-tasks` parou antes dos alvos porque AGP 8.9.1 não está disponível no cache acessível. Nenhuma dependência foi baixada e nenhum cache foi limpo.
+Na worktree exigida `feature/v2.0-integracao`, HEAD `8def2030eb51bd7e9f6210440058a04c9e3befcc`, o Wrapper 8.11.1 e JBR do Android Studio foram localizados. Sem `JAVA_HOME`, o Wrapper tentou gravar em `<GRADLE_USER_HOME>`; o cache padrão de usuário negou lock e processos Gradle ativos mantinham locks do cache. Ao iniciar a distribuição já existente diretamente, `native-platform.dll` não falhou, mas `--offline --rerun-tasks` parou antes dos alvos porque AGP 8.9.1 não está disponível no cache acessível. Nenhuma dependência foi baixada e nenhum cache foi limpo.
 
 Os seis alvos são **NÃO EXECUTADOS nesta Fase 06B**. XMLs pré-existentes registram 52/52 por variante e incluem o caso `VENCIDO`, porém têm timestamp anterior; portanto não satisfazem o pedido de reexecução final. Nenhum APK novo foi gerado; o APK Fase 06 existente é anterior a esse caso. Relatório e recomendação: [Fase 06B](FASE06B_VALIDACAO_BUILD_V2.md). A retomada requer liberar os processos/cache e disponibilizar dependências por cache acessível ou autorização de download.
 
 ## Fase 06C — nova tentativa de recuperação (07/12/2026)
 
-Inspeção corrigiu a conclusão sobre AGP: 8.9.1 existe no cache padrão `C:\Users\rgcar\.gradle`; a ausência observada na Fase 06B era no cache isolado. A tentativa segura `gradlew --stop` no home isolado tentou obter a distribuição e foi interrompida sem download. O Gradle 8.11.1 direto no cache padrão continuou falhando com `native-platform.dll`. Os PIDs Java 1772 e 1876 permanecem ativos; não foi possível inspecionar suas linhas de comando, e nenhum foi encerrado. Nenhuma matriz ou APK novo nesta etapa. Aguardar autorização para parar esses dois PIDs ou encerramento pelo proprietário; então tentar `help --offline`. Relatório: [Fase 06C](FASE06C_RECUPERACAO_GRADLE_V2.md).
+Inspeção corrigiu a conclusão sobre AGP: 8.9.1 existe no cache padrão `<GRADLE_USER_HOME>`; a ausência observada na Fase 06B era no cache isolado. A tentativa segura `gradlew --stop` no home isolado tentou obter a distribuição e foi interrompida sem download. O Gradle 8.11.1 direto no cache padrão continuou falhando com `native-platform.dll`. Os PIDs Java 1772 e 1876 permanecem ativos; não foi possível inspecionar suas linhas de comando, e nenhum foi encerrado. Nenhuma matriz ou APK novo nesta etapa. Aguardar autorização para parar esses dois PIDs ou encerramento pelo proprietário; então tentar `help --offline`. Relatório: [Fase 06C](FASE06C_RECUPERACAO_GRADLE_V2.md).
 
 ## Fase 06D — verificação após fechamento normal (07/12/2026)
 
@@ -79,7 +122,7 @@ PID 1772 já não estava presente; PID 1876 continuava ativo no JBR, mas a consu
 
 ## Fase 06E — diagnóstico de ACL e alternativa direta (07/12/2026)
 
-PID 1772 não foi encontrado; PID 1876 permanece no JBR, sem linha de comando acessível por CIM. O `.zip.lck` existe e a ACL concede apenas leitura (`RX`) ao usuário CodexSandboxUsers; o usuário proprietário `rgcar` tem controle total. Não há prova de que o PID 1876 detenha o lock. O Wrapper falhou por acesso negado. Gradle 8.11.1 executado diretamente iniciou sem erro nativo, mas `help --offline` falhou ao resolver o marker AGP; o JAR AGP 8.9.1 está no cache, mas o marker/metadados necessários não foram resolvidos, inclusive após mapeamento local não versionado. Matriz, CSV e APK **NÃO EXECUTADOS/GERADOS**. Recomendado executar como usuário Windows proprietário após fechar normalmente Android Studio/Gradle. Ver [Fase 06E](FASE06E_RECUPERACAO_GRADLE_V2.md).
+PID 1772 não foi encontrado; PID 1876 permanece no JBR, sem linha de comando acessível por CIM. O `.zip.lck` existe e a ACL concede apenas leitura (`RX`) ao grupo de sandbox; a conta proprietária tem controle total. Não há prova de que o PID 1876 detenha o lock. O Wrapper falhou por acesso negado. Gradle 8.11.1 executado diretamente iniciou sem erro nativo, mas `help --offline` falhou ao resolver o marker AGP; o JAR AGP 8.9.1 está no cache, mas o marker/metadados necessários não foram resolvidos, inclusive após mapeamento local não versionado. Matriz, CSV e APK **NÃO EXECUTADOS/GERADOS**. Recomendado executar como usuário Windows proprietário após fechar normalmente Android Studio/Gradle. Ver [Fase 06E](FASE06E_RECUPERACAO_GRADLE_V2.md).
 
 ## Fase 06F — execução manual preparada (07/12/2026)
 
@@ -124,3 +167,35 @@ Na branch `feature/v2.0-integracao`, Fase 04 ajustou em 12 dp a separação entr
 ## Atualização V2 — Fase 04 navegação e projeção (07/12/2026)
 
 Na mesma branch, o retorno de Clientes agora vai ao Menu Principal, e o retorno do Histórico continua indo a Clientes. Os relatórios mensal/Financeiro selecionam meses históricos, o corrente, os próximos 24 meses e meses adicionais com vencimento registrado. A projeção usa cada data de vencimento e saldo pendente; os pagamentos mensais usam as datas reais. O schema SQLite 3, Release 14/1.0.14, Billing e backup não foram alterados. Unitários 49/49 por variante, compilação AndroidTest, lint sem erros e assembleDebug passaram. ADB não listou dispositivos; instrumentação runtime não foi executada. O proprietário posteriormente relatou homologação manual dos cenários listados no [relatório Fase 05](FASE05_REGRESSAO_PRE_RELEASE_V2.md); os valores e passos não foram recalculados independentemente. APK e hash em [relatório da Fase 04](FASE04_NAVEGACAO_PROJECAO_FINANCEIRA_V2.md). Ainda não preparar Release V2.0.
+## V2.0 — Fase 07D em validação (14/12/2026)
+
+Implementação local sobre `83915109ccfc8d3d5a8b280dfa67ff8bd5302352`: Produtos e Clientes, schema 4 e cópia de restauração schema 3→4. Testes foram criados mas **NÃO EXECUTADOS**. Gradle não chegou a compilar: Wrapper tentou rede bloqueada; tentativa com distribuição local/cache do usuário encontrou lock/acesso negado. Script `scripts/validar-fase07d.ps1` preparava a matriz Windows; o script executável não acompanha esta branch documental. APK, hash, commit, push e homologação manual pendentes. Remotos não consultados por bloqueio HTTPS. Ver [relatório](FASE07D_CADASTRO_PRODUTOS_CLIENTES_V2.md).
+
+### Atualização da Nova Venda (14/12/2026)
+
+A inspeção confirmou que o botão isolado reportado pelo proprietário era consequência de parâmetros `MATCH_PARENT` em filhos de uma linha horizontal. Correção da UI e validação de parcelas/desconto preparadas; quantidade inicial 1, incrementos, remoção explícita, repetição pelo mesmo ID e centavos inteiros preservados. Um AndroidTest mede 280/320/360 dp; teste unitário cobre os exemplos R$ 99,00. Ainda não executados por falha do Wrapper no lock Gradle. Sem alteração de schema, geração/instalação de APK ou homologação do dispositivo.
+
+### Atualização de homologação 07E — 14/12/2026
+
+Nova Venda agora oferece alternância R$/%, com cálculo decimal em centavos `HALF_UP`, conversão que busca preservar o valor efetivo e persistência apenas do desconto monetário. Lixeira segue funcional, em azul primário. Cadastro de Clientes mostra nome/telefone do registro, ação Editar compacta e busca com campo expansível + Buscar. Relatório financeiro e vínculos por ID permanecem. Testes adicionados; execução da matriz/build e novo APK devem confirmar o diff atual. O relato de aprovação/instalação do APK anterior é do proprietário e não foi verificado independentemente.
+
+Reconfirmação desta sessão: worktree `.worktrees/v2.0-integracao`, branch `feature/v2.0-integracao`, HEAD `83915109ccfc8d3d5a8b280dfa67ff8bd5302352`. `-ValidateOnly` passou em PowerShell 7.6.11 e 5.1.19041.6456; a tentativa da matriz Gradle parou no Wrapper, antes dos alvos, por acesso negado ao lock em `<GRADLE_USER_HOME>`. Nenhum APK novo foi criado; testes, lint, build e homologação S22 seguem pendentes.
+
+Correção local do teste de desconto (15/12/2026): XML identificou divergência apenas textual (`10,10` vs `10,1`). O formatter agora mantém duas casas decimais mínimas; o cálculo BigDecimal/HALF_UP não mudou. Testes adicionais foram escritos, mas não executados: gradlew bloqueado pelo lock, execução direta offline sem AGP no cache isolado e cache do usuário falhando ao carregar `native-platform.dll`. Reexecutar unitários após restaurar acesso a um ambiente/cache Gradle funcional.
+## Atualização de status 07D/07E — 15/12/2026
+
+A matriz Gradle nos logs locais foi concluída: 64/64 unitários Debug e Release, compilação AndroidTest, lint Debug/Release e assembleDebug aprovados. APK preview package/version 14 / 1.0.14, SHA-256 F86963F86D15489FC7C84827BFB9668B39BE5F8023350C368DF2ACCFA076E32C, tamanho 7.406.507 bytes, certificado Debug a02778cc…; detalhes em ARTIFACT_REGISTRY_V2.md.
+
+O proprietário relata atualização e homologação manual aprovada no Galaxy S22 sem desinstalação. A validação AndroidTest runtime, migração/restauração formal a partir de V1.0.14 e regressão completa de saídas/dados continuam pendentes. Fase 07D/07E avançou em build e homologação manual relatada; V2.0 não está liberada para produção.
+
+## Gate de compatibilidade V1.0.14 → V2.0 — 15/12/2026
+
+Auditoria estática confirmou schema 3 no HEAD-base V1.0.14 e cadeia local 3→4→5→6 sem backfill de itens antigos. Foi acrescentado teste Android instrumentado sintético representativo, ainda não executado. Nesta sessão, o Wrapper não obteve Gradle offline e o Gradle direto não resolveu AGP 8.9.1 do cache isolado; nenhum alvo foi iniciado. ADB falhou antes de listar dispositivos e não há `emulator` disponível. AndroidTest runtime e migração/restauração formal continuam pendentes. **NO-GO para produção.** Ver [relatório do gate](GATE_COMPATIBILIDADE_V1.0.14_V2.md).
+
+**Complemento de preparação (15/12/2026):** inspeção por caminho completo confirmou `emulator.exe` e imagem API 35 no SDK local, mas `-list-avds` não encontrou AVD e `avdmanager`/`sdkmanager` não estão instalados. O AndroidTest runtime não foi executado. Mapa de efeitos, critérios e roteiro para AVD dedicado em [relatório de isolamento e integridade](ANDROIDTEST_ISOLAMENTO_INTEGRIDADE_V2.md). Gate continua **NO-GO**.
+
+**Correção de inventário do SDK na Etapa A da Fase 08:** rechecagem posterior encontrou `avdmanager.bat` e `sdkmanager.bat` instalados. Continua sem AVD listado; não foi criado nem iniciado nesta etapa. O texto anterior registra a inspeção anterior, não o estado desta rechecagem.
+
+## Fase 08 — atualização V1.0.14 → V2.0, Etapa A — 15/12/2026
+
+No encerramento da Etapa A, o inventário documental estava concluído em `feature/v2.0-integracao` / HEAD `83915109`. Source-base V1 declara package oficial e schema 3; source local V2 mantém package Release oficial, Debug `.v2preview`, versionCode 14 e schema 6. APKs existentes nesta worktree são Debug Preview; não foi localizado APK original V1.0.14 nem Release V2 verificável. `androidtest-suite-completa-v2.txt` registra `OK (53 tests)`, mas não vincula a execução a hash/HEAD/AVD e não prova atualização de APK. Naquele momento, nenhuma instalação ou teste foi executado e a Etapa B aguardava aprovação. A autorização foi recebida depois; ver o status atual da Etapa B no início deste documento. **NO-GO**. Detalhes: [relatório Fase 08](FASE08_HOMOLOGACAO_ATUALIZACAO_V1.0.14_V2.md).

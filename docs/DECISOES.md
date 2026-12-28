@@ -1,5 +1,9 @@
 # Decisões e questões abertas
 
+## V2.0 — foto opcional no catálogo (14/12/2026)
+
+Fotos de produtos são opcionais e ficam como BLOB comprimido na tabela SQLite `FOTOS_PRODUTO`, ligada ao ID do produto. A decisão evita persistir URI que dependa de permissão externa e permite que o backup SQLite existente inclua a foto. A tabela é separada de `FOTOS_VENDA`; mudanças de catálogo não alteram fotos de vendas. Schema 5 valida/restaura schema 3 e 4 por migração na cópia temporária. Evidência: implementação incremental e testes instrumentados adicionados na Fase 07D; resultado de execução ainda pendente.
+
 Registro inicial: 29/09/2026. “Proposto” não significa aprovado nem implementado.
 
 ## V2.0 — escopo Produtos e homologação 07B (12/12/2026)
@@ -120,3 +124,22 @@ O proprietário solicitou exportação distinta “Exportar previsão CSV”, fi
 ## Requisito aprovado — Fase 07A (08/12/2026)
 
 O pedido do proprietário define três indicadores iniciais do Financeiro: vendido por `data_venda` na competência; saldo a receber de parcelas por `data_vencimento` nessa competência, abatendo pagamentos; e saldo aberto global de todas as parcelas. Cálculos permanecem em centavos, cada parcela conta uma vez, saldo projetado negativo é limitado a zero e o seletor mantém competência persistida. Indicadores, gráficos, projeções, pagamentos recebidos, relatórios, PDF e CSVs existentes ficam na seção expansível “Detalhamento financeiro”. Schema, dados, Billing e Release não devem ser alterados. Implementação local pendente da matriz e homologação; evidência em [Fase 07A](FASE07A_DASHBOARD_FINANCEIRO_SIMPLIFICADO_V2.md).
+
+## Ajuste de homologação — separar Histórico e Cadastro de Clientes (14/12/2026)
+
+Decisão solicitada pelo proprietário: a entrada Clientes do menu abre novamente o relatório/histórico financeiro; o botão “Cadastro de Clientes” abre a listagem/CRUD de cadastros, inclusive os sem vendas. O relatório deve omitir clientes sem vendas, manter vendas antigas sem ID agrupadas pelo nome histórico, e manter clientes novos vinculados por ID. Edição preserva o ID, recusa nome que duplicaria outro cadastro e não altera vendas, parcelas, pagamentos ou valores históricos. Sem alteração de schema. Implementação local e testes pendentes de execução descritos em [relatório 07E](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md).
+## V2.0 — decisão Fase 07D (14/12/2026)
+
+O proprietário decidiu nesta sessão que preço zero é inválido. O pedido 07D define catálogo sem estoque com arquivamento lógico e cadastro de cliente usando tabela/IDs existentes, celular opcional e normalização que não impõe região. A implementação local usa schema 4 e deixa múltiplos itens em Nova Venda para 07E. SQL e compatibilidade de backup estão no [relatório](FASE07D_CADASTRO_PRODUTOS_CLIENTES_V2.md); testes ainda não executados.
+
+## V2.0 — implementação 07E (14/12/2026)
+
+O pedido explícito para implementar Nova Venda define seleção de cliente por ID, somente produtos ativos nas sugestões, quantidade inteira positiva (inicial 1), seleção repetida como incremento, centavos inteiros, desconto fixo limitado ao subtotal, e snapshots imutáveis de nome/preço/foto. Implementação local adiciona `VENDAS_LOGICAS` e `VENDA_ITENS`, schema 6; migração 3/4/5→6 preserva tabelas antigas e não inventa itens. Compra em várias parcelas continua uma venda para o limite FREE. O editor de parcela preserva os itens como somente leitura. Resultado e validação pendente em [relatório 07E](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md).
+
+## Fase 07E — desconto em R$ ou percentual (14/12/2026)
+
+O pedido de homologação mantém R$ como padrão e acrescenta percentual somente à Nova Venda com itens. O valor persistido continua sendo `desconto_centavos`; não se adiciona tipo percentual ao banco nem se reinterpretam vendas históricas. Percentual deve estar em 0–100 e o valor monetário em 0–bruto. A conversão entre modos recalcula o desconto efetivo; quando R$→% não cabe em duas casas percentuais, o texto ganha precisão progressivamente até 20 casas, usando HALF_UP em centavos, para preservar o mesmo valor sempre que possível. A conversão de %→R$ materializa o valor arredondado em centavos. Requisito e cobertura: [relatório 07E](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md).
+
+## Ajustes visuais de homologação 07E (14/12/2026)
+
+A lixeira na Nova Venda usa a cor primária azul, sem alteração de ações/quantidade. Cadastro de Clientes organiza nome e celular do próprio banco, botão Editar compacto à direita e linha de pesquisa com botão Buscar de largura definida; relatório financeiro e navegação existentes permanecem.

@@ -16,3 +16,7 @@ Antes de alterar Google Play Billing, seus SDKs auxiliares ou o fluxo de token, 
 ## Regressão de licença
 
 Ao investigar erro em release, consulte `docs/HISTORICO_COMPLETO_V0_V13.md`, `docs/PROBLEMAS_E_SOLUCOES.md` e `docs/PENDENCIAS_ATUAIS.md`. Separe restauração de entitlement Play, backup de dados, APK debug e atualização Play. Use conta/licença de teste; não compre de verdade nem apague dados. O preço R$ 19,90 é referência informada pelo proprietário, não valor fixo: ProductDetails permanece fonte do preço mostrado.
+
+## Billing Play V2
+
+Para homologação do pacote oficial, atualização in-place e distinção entre upload key e app-signing key, consulte `../vendas-simples-homologacao-play/SKILL.md`. Registre transações reais de teste separadamente de verificações locais, conforme `../vendas-simples-evidencias/SKILL.md`.

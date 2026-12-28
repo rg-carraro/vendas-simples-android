@@ -19,3 +19,14 @@ Registro resumido para continuidade. Regras detalhadas permanecem em [`DECISOES.
 | 04/12/2026 | Proprietário informa que V14 (`1.0.14`) está aprovada e publicada em produção na Google Play. | Declaração do proprietário; Play Console não consultada. Registrar como relato e não como verificação independente. | Pedido de preparação segura V2.0, 04/12/2026; [auditoria V2](AUDITORIA_PREPARACAO_V2_2026-12-04.md) |
 
 Registre novas decisões com data conhecida, fonte, escopo, consequência e link ao documento detalhado. Preserve o histórico anterior ao substituir uma decisão.
+## V2.0 — decisão Fase 07D (14/12/2026)
+
+O proprietário decidiu nesta sessão que preço zero é inválido. O pedido 07D define catálogo sem estoque com arquivamento lógico e cadastro de cliente usando tabela/IDs existentes, celular opcional e normalização que não impõe região. A implementação local usa schema 4 e deixa múltiplos itens em Nova Venda para 07E. SQL e compatibilidade de backup estão no [relatório](FASE07D_CADASTRO_PRODUTOS_CLIENTES_V2.md); testes ainda não executados.
+
+## V2.0 — decisão de implementação Fase 07E (14/12/2026)
+
+Fonte: pedido explícito do proprietário para implementar a Fase 07E e complemento de quantidade. Schema/backup alvo 6 acrescenta cabeçalho `VENDAS_LOGICAS` ligado ao agrupador existente `id_venda_pai` e linhas `VENDA_ITENS` com referência de produto opcional e snapshot de nome, preço, quantidade, subtotal e foto. Migrações 3/4/5→6 somente criam tabelas/índices; registros legados não recebem itens artificiais. Desconto inicial é um valor fixo em centavos, limitado à soma dos itens. Seleção repetida do mesmo produto aumenta quantidade. A criação persiste venda lógica, itens, parcelas e fotos em transação; FREE segue contando grupos existentes. O editor atual de card edita uma parcela individual, portanto itens de uma compra ficam visíveis e somente leitura nesse fluxo; total/parcelamento protegidos. Sem mudança no formato externo 2, Billing, entitlement, assinatura ou publicação. Justificativa e limites no [relatório 07E](FASE07E_IMPLEMENTACAO_NOVA_VENDA_V2.md). Matriz e testes ainda não executados.
+
+## Homologação 07E — modos de desconto e cadastro (14/12/2026)
+
+Regra aprovada pelo pedido do proprietário: R$ é padrão; percentual 0–100; percentual sobre o bruto com `BigDecimal` e `HALF_UP`; conversão procura manter o desconto efetivo, sem armazenar o tipo percentual. Somente `desconto_centavos` segue persistido. Tipos e registros históricos não mudam. Lixeira azul e novo arranjo de cartões/pesquisa mantêm ações/IDs/navegação.

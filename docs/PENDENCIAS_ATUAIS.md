@@ -25,6 +25,10 @@ Estado documental consolidado em 19/10/2026. Itens da Google Play Console e de d
 | Página pública da política | A URL oficial não pôde ser aberta pela ferramenta de navegação nesta execução; disponibilidade e conteúdo live atuais **NÃO COMPROVADOS**. Histórico anterior registrou divergência em 15/10 e fases posteriores registraram política revisada local, mas não substituem checagem live atual. | Erro ao abrir URL pública nesta execução; relatório `WEB_GITHUB_PAGES.md`. | Acessar a URL em navegador comum; confirmar HTTPS/200, conteúdo/datas e equivalência textual à revisão local; documentar data e resultado. |
 | Data Safety | Conclusão condicional da Fase 9F para a arquitetura V12 descrita e orientação do suporte; não é aprovação formal. Confirmar ficha vigente na Console e reavaliar se SDKs/fluxos V13 diferirem. | [Fase 9F](FASE9F_ENCERRAMENTO_DATA_SAFETY_ALPHA.md) e [conhecimento Play](CONHECIMENTO_GOOGLE_PLAY_DATA_SAFETY.md). | Antes de nova submissão relevante, conferir declaração salva, SDKs/manifest do artefato e mudanças de transmissão/finalidade. |
 
+## V2.0 — compatibilidade V1.0.14 → V2.0 (15/12/2026)
+
+**NO-GO para produção.** Auditoria estática verificou schema V1.0.14 3 e migração local 3→6; fixture instrumentada representativa foi acrescentada, sem execução. A matriz desta tentativa não configurou por falta de AGP 8.9.1 no cache isolado; ADB falhou antes de enumerar e runtime não ocorreu. Pendem AndroidTest em AVD descartável, migração e restore legados com fixture, comparação de relatórios/exportações, análise das relações sem FK nativa, atualização oficial in-place em ambiente controlado e validação Billing Play separada. Ver `GATE_COMPATIBILIDADE_V1.0.14_V2.md`.
+
 ## Ordem prática
 
 1. Verificar na Console o resultado da revisão Alpha e a disponibilidade real aos testadores.
@@ -35,3 +39,15 @@ Estado documental consolidado em 19/10/2026. Itens da Google Play Console e de d
 6. Consultar a Console para elegibilidade de produção, requisitos da conta e pedidos de revisão; não inferir acesso à produção apenas pelo prazo de Alpha.
 
 Este documento não afirma que o aplicativo foi aprovado, está em produção ou que a V13 foi liberada publicamente.
+
+### V2.0 — AndroidTest isolado e integridade (15/12/2026)
+
+Pendente: instalar command-line tools no SDK local, criar AVD descartável e executar métodos filtrados de `BackupInstrumentedTests`; analisar runtime dos testes de migração/restauração schema 3–6 e comparar saídas pós-migração. O SDK já tem `emulator.exe` e API 35, porém sem AVD/`avdmanager`. Não executar `final-ui` no Galaxy S22 nem mirar package oficial. Relações schema 6 sem FK nativa seguem em análise; decisão de menor risco é preservar schema 6 e planejar schema 7 separadamente, se aprovado. Detalhes e comandos em [relatório de isolamento](ANDROIDTEST_ISOLAMENTO_INTEGRIDADE_V2.md). Manter NO-GO.
+
+### V2.0 — atualização dos artefatos V14 (28/12/2026)
+
+Os três artefatos fornecidos pelo proprietário foram encontrados e inspecionados em leitura. SHA-256 do `14.apk` e do `14.aab` coincide com as referências. O APK completo valida v2/v3 e usa certificado `89:43…`; os APKs não apresentam linhagem válida. Android 15 tem caminho técnico para atualização pelo mesmo signer ou linhagem/capability válida, mas nenhuma candidata V2 foi homologada. Continuam pendentes: confirmar fingerprints e maior code na Console, identificar candidata `com.vendassimples.app` com code >14, AVD descartável, atualização in-place e regressão de dados/saídas/backup/Billing. Produção segue **NO-GO**. Evidência detalhada em `FASE08D_AUDITORIA_APKS_ASSINATURAS.md`.
+
+### V2.0 — candidata AAB Fase 08F (28/12/2026)
+
+AAB Release local `15 / 2.0.0` gerado; package Release oficial, Debug continua `.v2preview`, chave local confere com upload certificate. Testes unitários 64/64 Debug e Release, AndroidTest compile e lint (0 erros) passaram; nenhum teste runtime. Artefato e hash em `FASE08F_CANDIDATA_V2_HOMOLOGACAO.md`. Upload **NO-GO nesta etapa**: versionCode livre e track interno ainda não confirmados diretamente, e o pedido não autoriza upload. Após essa confirmação/autorização, obter APKs assinados pela Play para homologar update em AVD descartável. Produção continua NO-GO.

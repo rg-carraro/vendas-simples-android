@@ -14,3 +14,7 @@ Antes de alterar Billing, SDKs, transmissão, armazenamento, exportação ou bac
 ## Revisão contínua de privacidade
 
 Consulte `docs/CONHECIMENTO_GOOGLE_PLAY_DATA_SAFETY.md`, `docs/PENDENCIAS_ATUAIS.md` e `docs/MANUTENCAO_POS_LANCAMENTO.md`. A orientação do suporte sobre Billing aplica-se somente à arquitetura e fluxo descritos; não é aprovação formal nem regra universal. Inventarie dependências/fluxos após mudanças, revalide a política offline e URL pública e não trate igualdade dos arquivos locais como prova do conteúdo live.
+
+## Migração V2 e evidências
+
+Para migração de schema V2, preservação de IDs/fotos e validação sintética, consulte `../vendas-simples-migracao-v2/SKILL.md`; para proveniência e classificação dos resultados, consulte `../vendas-simples-evidencias/SKILL.md`.
