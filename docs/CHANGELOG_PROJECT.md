@@ -94,6 +94,10 @@ Inspecionados sem alterar `14.apk`, `14.aab` e `14-archived.apk` no caminho info
 ## 28/12/2026 — Fase 08F: AAB candidato local
 
 Alterados somente `versionCode`/`versionName` para 15/2.0.0. Wrapper offline aprovou build, testes unitários 64/64 por variante, compilação AndroidTest, lint sem erros, assembleDebug e bundleRelease. AAB assinado pela upload key validado por bundletool/jarsigner, manifest oficial, tamanho e hash registrados. Sem upload ou teste de atualização; code 15 livre na Console não confirmado. V2.0 permanece NO-GO para produção.
+
+## 28/12/2026 — Fase 10: evidências adicionais e preparação de rollout
+
+Adicionados ao relatório Fase 09 os relatos manuais do proprietário sobre permanência de `full_access`, novas vendas sem nova compra, criação de backup e restauração de backup antigo no dispositivo testado. A versão de origem do backup não foi informada. Rechecagem read-only do AAB confirmou SHA-256 e leitura ZIP 943/943 sem CRC; varredura heurística direcionada encontrou zero padrões-alvo. Billing, limite 30, código do manifesto e permissões foram inspecionados estaticamente. AndroidTest runtime e regra FREE 30/31 não foram executados por falta de JDK/AVD e erro de permissão do ADB; assinatura renovada, merged manifest e Play Console permanecem sem verificação. Plano gradual 10/25/50/100 e notas pt-BR documentados. **NO-GO** permanece.
 # 15/12/2026 — Fase 08, Etapa B: preparação de homologação
 
 Reforçada somente a fixture instrumentada schema 3→6 com snapshot canônico pré/pós das tabelas financeiras legadas. Criados scripts PowerShell para validar package/version/certificado/hash de APKs e identidade de AVD vazio, executar testes sintéticos allowlisted somente com chave explícita e comparar snapshots JSON. Parsers PS 5.1/7 e casos sintéticos do comparador passaram. Tentativa de compilar AndroidTest bloqueada antes do Gradle pelo lock em `<GRADLE_USER_HOME>`; sem runtime, instalação ou acesso ao Galaxy S22. Nenhum código de produção/schema/Billing/versão foi alterado. Gate V2 **NO-GO**.

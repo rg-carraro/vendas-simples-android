@@ -1,14 +1,13 @@
-## V2.0 — Fase 09 / pré-produção (28/12/2026)
+## V2.0 — Fase 10 / gates finais (28/12/2026)
 
-**Fase 09:** há relato do proprietário de aceitação do AAB 15, disponibilidade no teste interno, atualização in-place V1.0.14→V2.0.0 e conferência manual positiva em um dispositivo real não identificado. Nenhum AndroidTest runtime ou Billing real foi relatado. Veja [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md).
+**Fases 09/10:** proprietário relata atualização V1.0.14→V2.0.0, retenção de `full_access`, novas vendas, backup e restauração de backup antigo em um dispositivo. Evidência manual limitada; ver [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md). AAB SHA-256 rechecado e ZIP lido sem CRC; inspeção heurística não encontrou padrões-alvo de segredo. Runtime instrumentado não executado: não havia AVD/JDK acessível e `adb` falhou por permissão ao criar `\\.android`.
 
 **Próximos gates:**
 
-1. Confirmar diretamente na Console app-signing, upload fingerprint, track interno, estado/código de produção, países e aviso de desofuscação.
-2. Completar AndroidTest runtime e snapshots/migração schema 3→6 com dados sintéticos; validar backup/restauração e saídas CSV/PDF.
-3. Validar FREE 30/31 e todos os estados Billing 9.1.0 em conta/faixa de teste; não inferir compra ou restauração.
-4. Revisar permissões, política, Data Safety, credenciais no artefato, Play Vitals e materiais da loja.
-5. Definir rollout, monitoramento e critérios de interrupção antes de qualquer proposta de produção.
+1. Em ambiente Windows autorizado com JDK e AVD descartável, executar AndroidTest de migração/regressão e a regra FREE 30/31; salvar logs/XML e identidade do AVD.
+2. Na Play Console, confirmar Play App Signing e fingerprints, code 15 no teste interno, V1.0.14 em produção, países, Data Safety, política e aviso de desofuscação; testar Billing em conta de licença de teste (compra, cancelamento, pendência, reconhecimento e restore pós-reinstalação).
+3. Revisar merged manifest/AAB e completar scanner de segurança; revisar Android Vitals e materiais da loja.
+4. Após todos os gates, decidir explicitamente GO/NO-GO e responsável; se GO, usar plano gradual 10%→25%→50%→100% em [Fase 10](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md). Consultar produção no percurso Play Console → Vendas Simples → Test and release → Production.
 
 O checklist detalhado está em [Fase 10 — pré-produção](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md). **NO-GO para produção** até fechar bloqueadores com evidência datada. Não gerar novo AAB sem necessidade e não promover a versão por inferência.
 

@@ -1,8 +1,8 @@
 # Estado do projeto
 
-## V2.0 — Fase 09: atualização manual relatada (28/12/2026)
+## V2.0 — Fases 09/10: homologação manual ampliada; NO-GO (28/12/2026)
 
-O proprietário relata que a Play aceitou o AAB `15 / 2.0.0`, exibiu um aviso de desofuscação sem erro bloqueante informado, disponibilizou teste interno e permitiu atualização pela Play Store sobre instalação existente V1.0.14. Em um dispositivo Android real de modelo/API não informados, relata abertura e preservação/conferência de dados, clientes, vendas, valores, parcelas, pagamentos, saldos, fotos e históricos. Não houve nova automação nesta fase. Console, APK entregue, modelo/API, logs e capturas não foram verificados independentemente. A candidata permaneceu sem promoção reportada; confirmar estado na Console. **NO-GO para produção**: Billing, assinatura Play, conformidade, backup/restore, runtime instrumentado e gates de rollout seguem pendentes. Consulte [relatório Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md) e [checklist Fase 10](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md).
+O proprietário relata que a Play aceitou o AAB `15 / 2.0.0`, exibiu um aviso de desofuscação sem erro bloqueante informado, disponibilizou teste interno e permitiu atualização pela Play Store sobre instalação existente V1.0.14. No dispositivo real não identificado, também relata que `full_access` persistiu, novas vendas foram feitas sem nova compra, backup foi criado e um backup antigo foi restaurado (versão de origem não informada). São resultados manuais aprovados somente no aparelho/escopo relatado; não equivalem a compra nova nem restauração de compra após reinstalação. ZIP/hash do AAB foram conferidos nesta fase; runtime instrumentado, FREE 30/31 executado, certificado Play App Signing, Data Safety/Console e estado dos tracks seguem sem comprovação. **NO-GO para produção**. Consulte [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md) e [checklist Fase 10](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md).
 
 ## V2.0 — Fase 08F: candidata AAB local (28/12/2026)
 

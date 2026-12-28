@@ -16,7 +16,18 @@ O proprietário relata que, em 28/12/2026, um telefone Android real (modelo e ve
 
 Após abrir o aplicativo, o proprietário relata que conferiu dados anteriores, clientes, vendas, valores, parcelas, pagamentos, saldos, fotos e históricos; informou que o app e as funcionalidades testadas funcionaram corretamente. A quantidade de registros e a lista detalhada dos fluxos não foram fornecidas.
 
-**Classificação:** `RELATADO PELO PROPRIETÁRIO — homologação manual em um dispositivo real`. O relato cobre o procedimento e os itens acima nesse dispositivo. Não prova compatibilidade de todos os modelos/APIs, execução de AndroidTest runtime, restauração de backup, compras Billing, nem prontidão geral para produção. Não foram fornecidos modelo, versão Android, logs, capturas, hash do APK gerado pela Play ou evidência direta do estado dos tracks.
+### Evidências adicionais — Fase 10
+
+O proprietário também relata que, após atualizar V1.0.14 para V2.0.0 pela Play no mesmo telefone:
+
+| Cenário | Resultado relatado | Limite |
+|---|---|---|
+| Licença `full_access` já ativa na V1 permaneceu ativa na V2 | **APROVADO no dispositivo testado** | Continuidade de entitlement já existente. Não comprova compra nova nem restauração após reinstalação. |
+| Novas vendas após atualização | **APROVADO no dispositivo testado** | Foram feitas sem solicitação de nova compra. Não comprova o fluxo de compra nem o gate FREE 30/31. |
+| Criação de backup | **APROVADO no dispositivo testado** | O relato não inclui arquivo, hash ou inspeção independente do conteúdo. |
+| Restauração de backup antigo | **APROVADO no dispositivo testado** | A versão de origem do backup não foi identificada; não generalizar para todas as versões/formats. Restaurar backup não restaura licença Play. |
+
+**Classificação:** `RELATADO PELO PROPRIETÁRIO — homologação manual em um dispositivo real`. Os quatro cenários acima ficam aprovados somente no escopo relatado. Não provam compatibilidade em todos os modelos/APIs, execução de AndroidTest runtime, compra nova/restauração de compra, nem prontidão geral para produção. Não foram fornecidos modelo, versão Android, logs, capturas, hash do APK gerado pela Play, backup para inspeção ou evidência direta do estado dos tracks.
 
 ## Relação com a evidência da Fase 08
 
@@ -31,6 +42,16 @@ Após abrir o aplicativo, o proprietário relata que conferiu dados anteriores, 
 | Certificado de upload | Fingerprint local foi conferido na Fase 08F; proprietário relata compatibilidade com o fingerprint registrado na Console | O fingerprint do AAB/local é evidência técnica da Fase 08F. A correspondência na Console permanece relato, sem captura/verificação direta nesta etapa. |
 | Track interno, atualização e preservação de dados | Proprietário relata disponibilização interna, atualização V14→V2 sobre instalação existente e verificações manuais aprovadas | `RELATADO PELO PROPRIETÁRIO`; sem registro independente da faixa, APK Play, dispositivo ou dataset. |
 | Produção | Proprietário informa que não houve promoção | `RELATADO PELO PROPRIETÁRIO`; estado atual da faixa de produção não foi consultado diretamente. |
+
+## Verificações técnicas da Fase 10
+
+Na worktree documental `docs/v2-skills-homologacao`, o AAB da worktree V2 foi lido sem escrita. Em 28/12/2026, SHA-256 calculado: `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A`; ZIP com 943 arquivos, todos lidos, sem erro CRC. Varredura heurística direcionada a cabeçalhos de chave privada, service account, chaves Google/AWS e campos de keystore encontrou zero ocorrências. Isso não substitui scanner abrangente nem verifica assinatura criptográfica.
+
+Inspeção estática observou Billing `9.1.0`, produto `full_access`, consulta/reconhecimento de compras e limite configurado de 30. Isso confirma somente presença/configuração no código, não transação real nem comportamento Play. A revisão do manifesto-fonte encontrou `POST_NOTIFICATIONS` e FileProvider não exportado; o merged manifest/AAB não foi extraído nesta etapa. Não havia `java`, `jarsigner`, `keytool` ou `emulator` disponível no PATH; `adb devices` falhou ao criar `\\.android` por permissão negada. Portanto AndroidTest runtime, execução atual dos unitários FREE 30/31, assinatura criptográfica renovada, comparação do certificado público Play App Signing e inspeção completa do merged manifest não foram executados. Não houve acesso ao dispositivo real ou à Play Console.
+
+## Decisão da Fase 10
+
+Os novos resultados manuais são positivos e limitados ao aparelho relatado. Permanecem sem comprovação direta requisitos críticos de runtime/migração, FREE 30/31, compra/restauração Play, Play App Signing, Data Safety e estado atual dos tracks. **NO-GO para produção** até fechar os gates descritos na Fase 10. O AAB não foi alterado ou regenerado.
 
 ## Decisão
 

@@ -184,3 +184,5 @@ Os logs locais 20261215-102108 registram BUILD SUCCESSFUL nos seis alvos: unitá
 ### V2.0 — versionCode 15 / 2.0.0, teste interno (28/12/2026)
 
 O proprietário relata que o AAB candidato SHA-256 `F427C32B9FB11232CF2ED32F0DBF3926FFA9966384E790BBD88B9C8017B7ED1A` foi aceito pela Play e disponibilizado em teste interno, e que realizou atualização sobre V1.0.14 instalada em um dispositivo real. Nenhuma promoção à produção foi relatada; faixa e estado atual não foram verificados diretamente. Esta entrada registra o relato da Fase 09, não associa o build a commit e não declara publicação geral. Veja [Fase 09](FASE09_HOMOLOGACAO_REAL_V2.md) e o [checklist pré-produção](FASE10_CHECKLIST_PRE_PRODUCAO_V2.md).
+
+Complemento Fase 10, também relatado pelo proprietário: `full_access` permaneceu ativo após update, novas vendas foram feitas sem nova compra, backup foi criado e backup antigo foi restaurado no mesmo dispositivo; origem exata não informada. AAB teve hash/ZIP rechecados localmente. Nenhum teste Play Console/Billing ou runtime instrumentado novo foi executado; decisão segue NO-GO.
